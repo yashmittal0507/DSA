@@ -377,3 +377,189 @@ dfs('JFK')
 - This is how we ensure each ticket is used **exactly once**
 
 > 💡 **Key insight:** `shift()` replaces the traditional `visited` array. Instead of marking *nodes* as visited, we're *consuming edges* (tickets) as we use them.
+
+---
+
+## Dry Run — Example 3 (Why Post-Order is ESSENTIAL 🧠)
+
+### Input: `tickets = [["JFK","A"], ["JFK","B"], ["B","JFK"]]`
+
+**Expected Output:** `["JFK", "B", "JFK", "A"]`
+
+#### Graph (3 edges, 3 nodes):
+
+```mermaid
+graph LR
+    JFK -->|ticket 1| A
+    JFK -->|ticket 2| B
+    B -->|ticket 3| JFK
+```
+
+> **Why is this the perfect example?**
+> JFK has two outgoing edges: JFK→A and JFK→B. After sorting, **A comes before B** lexically. So any approach will try to go to A first. But A is a **dead end** — if we go there first without using the B→JFK→... path, we get stuck with unused tickets!
+
+---
+
+### ❌ Approach 1: Naive DFS (WITHOUT post-order) — FAILS!
+
+In a naive DFS approach, we would add nodes to the result **as we visit them** (pre-order), not after exhausting all edges.
+
+```js
+// ❌ Naive DFS — adds nodes to result IMMEDIATELY when visiting
+const naiveDfs = (currentNode) => {
+    outputPath.push(currentNode);  // ← PRE-ORDER: add BEFORE exploring
+    const destinations = adjacencyList[currentNode] || [];
+    while (destinations.length) {
+        const neighbour = adjacencyList[currentNode]?.shift();
+        naiveDfs(neighbour);
+    }
+}
+```
+
+#### Step 1: Build adjacency list & sort
+
+| Ticket | adjacencyList after processing |
+|--------|-------------------------------|
+| `["JFK","A"]` | `{ JFK: ["A"] }` |
+| `["JFK","B"]` | `{ JFK: ["A", "B"] }` |
+| `["B","JFK"]` | `{ JFK: ["A", "B"], B: ["JFK"] }` |
+
+**After sorting:** Already sorted (A before B lexically) ✅
+
+```
+JFK → ["A", "B"]
+B   → ["JFK"]
+A   → (no key — will use || [])
+```
+
+#### Step 2: Naive DFS trace
+
+```
+naiveDfs('JFK')
+│ 🔴 outputPath.push('JFK')        → outputPath = [JFK]
+│ destinations = ['A', 'B'], length=2 > 0 → enter while
+│ ┌─ WHILE iteration 1:
+│ │  neighbour = shift() → 'A'      adjList.JFK = ['B']
+│ │  naiveDfs('A')
+│ │  │ 🔴 outputPath.push('A')      → outputPath = [JFK, A]
+│ │  │ destinations = [] ← EMPTY! skip while
+│ │  │ (A is a DEAD END — no outgoing flights)
+│ │
+│ │  ← back to naiveDfs('JFK'), check while: destinations=['B'], length=1 > 0
+│ ┌─ WHILE iteration 2:
+│ │  neighbour = shift() → 'B'      adjList.JFK = []
+│ │  naiveDfs('B')
+│ │  │ 🔴 outputPath.push('B')      → outputPath = [JFK, A, B]
+│ │  │ destinations = ['JFK'], length=1 > 0 → enter while
+│ │  │ ┌─ WHILE iteration 1:
+│ │  │ │  neighbour = shift() → 'JFK'  adjList.B = []
+│ │  │ │  naiveDfs('JFK')
+│ │  │ │  │ 🔴 outputPath.push('JFK')  → outputPath = [JFK, A, B, JFK]
+│ │  │ │  │ destinations = [] ← EMPTY! skip while
+│ │  │ └─ while done
+│ └─ while done
+```
+
+#### Naive DFS Result:
+
+```
+outputPath = ["JFK", "A", "B", "JFK"]
+```
+
+**❌ WRONG!** Let's verify the tickets:
+
+| # | From | To  | ✅/❌ |
+|---|------|-----|-------|
+| 1 | JFK  | A   | ✓ Used (step JFK→A) |
+| 2 | A    | B   | ❌ This ticket doesn't exist! A→B is not a valid ticket! |
+
+**The problem:** In the result `JFK→A→B→JFK`, the step `A→B` is NOT a valid ticket. A is a dead-end with no outgoing flights. The naive approach **added A to the path too early**, trapping us in a route where we can't use the remaining tickets correctly.
+
+> 🔴 **Root cause:** Pre-order DFS adds nodes to the result **as soon as we visit them**. When we visit the dead-end A first, it gets placed in the middle of the path. But A should be at the **END** of the itinerary since it has no outgoing flights!
+
+---
+
+### ✅ Approach 2: DFS with Post-Order (Hierholzer's Algorithm) — WORKS!
+
+Now let's trace the **actual solution** — nodes are added to `outputPath` **AFTER** all their edges are exhausted.
+
+#### Same adjacency list:
+
+```
+JFK → ["A", "B"]   (sorted)
+B   → ["JFK"]
+A   → (no key — uses || [])
+```
+
+#### Step 2: Post-Order DFS trace
+
+```
+dfs('JFK')                                              // Line 32
+│ destinations = ['A', 'B'], length=2 > 0 → enter while
+│ ┌─ WHILE iteration 1:
+│ │  neighbour = shift() → 'A'      adjList.JFK = ['B']
+│ │  dfs('A')
+│ │  │ destinations = [] ← EMPTY! skip while
+│ │  │ 🟢 outputPath.push('A')      → outputPath = [A]
+│ │  │ (A is a dead end — gets pushed FIRST!)
+│ │
+│ │  ← back to dfs('JFK'), check while: destinations=['B'], length=1 > 0
+│ ┌─ WHILE iteration 2:
+│ │  neighbour = shift() → 'B'      adjList.JFK = []
+│ │  dfs('B')
+│ │  │ destinations = ['JFK'], length=1 > 0 → enter while
+│ │  │ ┌─ WHILE iteration 1:
+│ │  │ │  neighbour = shift() → 'JFK'  adjList.B = []
+│ │  │ │  dfs('JFK')                    ← JFK again! (revisiting)
+│ │  │ │  │ destinations = [] ← EMPTY! (all JFK tickets already used)
+│ │  │ │  │ 🟢 outputPath.push('JFK')  → outputPath = [A, JFK]
+│ │  │ └─ while done (B has no more edges)
+│ │  │ 🟢 outputPath.push('B')        → outputPath = [A, JFK, B]
+│ └─ while done (JFK has no more edges)
+│ 🟢 outputPath.push('JFK')           → outputPath = [A, JFK, B, JFK]
+```
+
+#### Step 3: `return outputPath.reverse()` (Line 33)
+
+```
+[A, JFK, B, JFK].reverse() = ["JFK", "B", "JFK", "A"]  ✅
+```
+
+#### Verifying all 3 tickets used exactly once:
+
+| # | From | To  | ✅ |
+|---|------|-----|---|
+| 1 | JFK  | B   | ✓ |
+| 2 | B    | JFK | ✓ |
+| 3 | JFK  | A   | ✓ |
+
+**All 3 tickets used! ✅**
+
+---
+
+### 🔑 The Key Difference: Pre-Order vs Post-Order
+
+```
+PRE-ORDER (❌ Naive):   Add to result WHEN you ARRIVE at a node
+POST-ORDER (✅ Correct): Add to result WHEN you LEAVE a node (all edges exhausted)
+```
+
+#### Side-by-side comparison:
+
+| Event | Pre-Order (❌) outputPath | Post-Order (✅) outputPath |
+|-------|--------------------------|----------------------------|
+| Visit JFK | [**JFK**] | [] |
+| Visit A (dead end) | [JFK, **A**] | [**A**] ← dead end pushed first! |
+| Back to JFK, visit B | [JFK, A, **B**] | [A] |
+| Visit JFK (from B) | [JFK, A, B, **JFK**] | [A, **JFK**] ← JFK exhausted |
+| B exhausted | — | [A, JFK, **B**] |
+| JFK exhausted | — | [A, JFK, B, **JFK**] |
+| **Final result** | **JFK→A→B→JFK** ❌ | **reverse** → **JFK→B→JFK→A** ✅ |
+
+#### Why post-order + reverse works:
+
+1. **Dead-end nodes** (like A) have zero outgoing edges → they get pushed to `outputPath` **first**
+2. After reversing, dead-ends end up at the **END** of the itinerary — exactly where they belong!
+3. The starting node (JFK) is the **last** to be pushed → after reversing, it's **first** ✅
+
+> 💡 **Think of it this way:** Post-order says *"Don't record where I am until I'm completely done exploring."* This means dead-ends record themselves immediately, while hub nodes (with many edges) record themselves last. Reversing then puts hubs first and dead-ends last — which is exactly the correct travel order!

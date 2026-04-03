@@ -13,6 +13,7 @@
 
 ---
 
+
 ### Dry Run for Input: `graph = [[4,3,1],[3,2,4],[3],[4],[]]`
 
 **Expected Output:** `[[0,4],[0,3,4],[0,1,3,4],[0,1,2,3,4],[0,1,4]]`
@@ -101,3 +102,8 @@ allPaths = [[0,4], [0,3,4], [0,1,3,4], [0,1,2,3,4], [0,1,4]]
 
 ### Important Findings
  - In most of the problems which involves finding all the paths, `BACKTRACKING` comes into picture.
+
+### Time Complexity
+
+### Space Complexity
+

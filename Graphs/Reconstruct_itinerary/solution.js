@@ -34,3 +34,7 @@ var findItinerary = function (tickets) {
 
 };
 
+const input = [['JFK', 'A'], ['JFK', 'B'], ['B', 'JFK']];
+
+console.log(findItinerary(input));
+
