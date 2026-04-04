@@ -1,5 +1,5 @@
 /* [Leetcode 198. House Robber]
-(https://namastedev.com/learn/namaste-dsa/house-robber)
+(https://leetcode.com/problems/house-robber/description/)
 
 
 Example 1:

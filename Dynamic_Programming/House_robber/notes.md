@@ -1,4 +1,4 @@
-### [Leetcode 198. House Robber](https://namastedev.com/learn/namaste-dsa/house-robber)
+### [Leetcode 198. House Robber](https://leetcode.com/problems/house-robber/description/)
 
 ---
 

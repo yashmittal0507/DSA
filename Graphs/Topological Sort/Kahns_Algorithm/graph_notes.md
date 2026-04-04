@@ -49,7 +49,9 @@
 - Basic fundamental of Kahns algorithm is dependent on indegree of a node. Indegree of a node is the number of incoming edges to that node.
 - First we will create a Indegree array to store the indegree of each node.
 
+ `This is for example 1`
 ```javascript
+    
     const indegree = [2, 2, 1, 1, 0, 0];
 
 ```
@@ -70,7 +72,7 @@
 
 ```javascript
     const indegree = [0, 1, 0, 1, 0, 0];
-    const queue = [0,2];
+    const queue = [0,2];// we will push 0 and 2 to the queue because their indegree is 0 now.
     const currNode =5;
     const ans =[4,5]
    ``` 
@@ -88,7 +90,7 @@
 
 ```javascript
     const indegree = [0, 1, 0, 0, 0, 0];
-    const queue = [];
+    const queue = [3]; // add 3 to the queue because indegree is 0 now
     const currNode =2;
     const ans =[4,5,0,2]
    ``` 
@@ -212,6 +214,31 @@ function topologicalSortUsingKahns(graph, noOfNodes) {
 
 `indegree = [2, 2, 1, 1, 0, 0]`
 
+##### 🔍 Dry Run of the Indegree Calculation Loop
+
+```javascript
+for (let i = 0; i < noOfNodes; i++) {
+    for (let node of graph[i]) {
+        indegree[node]++;
+    }
+}
+```
+
+**Initial state:** `indegree = [0, 0, 0, 0, 0, 0]`
+
+| Outer `i` | `graph[i]` (neighbors) | Inner loop — `node` | Action | `indegree` after |
+|-----------|------------------------|---------------------|--------|-------------------|
+| `i = 0` | `[]` | *(no iterations — empty list)* | — | `[0, 0, 0, 0, 0, 0]` |
+| `i = 1` | `[]` | *(no iterations — empty list)* | — | `[0, 0, 0, 0, 0, 0]` |
+| `i = 2` | `[3]` | `node = 3` | `indegree[3]++` → 0→**1** | `[0, 0, 0, 1, 0, 0]` |
+| `i = 3` | `[1]` | `node = 1` | `indegree[1]++` → 0→**1** | `[0, 1, 0, 1, 0, 0]` |
+| `i = 4` | `[0, 1]` | `node = 0` | `indegree[0]++` → 0→**1** | `[1, 1, 0, 1, 0, 0]` |
+| | | `node = 1` | `indegree[1]++` → 1→**2** | `[1, 2, 0, 1, 0, 0]` |
+| `i = 5` | `[0, 2]` | `node = 0` | `indegree[0]++` → 1→**2** | `[2, 2, 0, 1, 0, 0]` |
+| | | `node = 2` | `indegree[2]++` → 0→**1** | `[2, 2, 1, 1, 0, 0]` |
+
+**Final indegree:** `[2, 2, 1, 1, 0, 0]` ✅
+
 **Step 2 — Initialize Queue with indegree 0 nodes:**
 
 `queue = [4, 5]`
@@ -261,6 +288,30 @@ Queue is empty → loop ends.
 | 5 | (none) | **0** |
 
 `indegree = [1, 2, 1, 0, 0, 0]`
+
+##### 🔍 Dry Run of the Indegree Calculation Loop
+
+```javascript
+for (let i = 0; i < noOfNodes; i++) {
+    for (let node of graph[i]) {
+        indegree[node]++;
+    }
+}
+```
+
+**Initial state:** `indegree = [0, 0, 0, 0, 0, 0]`
+
+| Outer `i` | `graph[i]` (neighbors) | Inner loop — `node` | Action | `indegree` after |
+|-----------|------------------------|---------------------|--------|-------------------|
+| `i = 0` | `[]` | *(no iterations — empty list)* | — | `[0, 0, 0, 0, 0, 0]` |
+| `i = 1` | `[]` | *(no iterations — empty list)* | — | `[0, 0, 0, 0, 0, 0]` |
+| `i = 2` | `[]` | *(no iterations — empty list)* | — | `[0, 0, 0, 0, 0, 0]` |
+| `i = 3` | `[1]` | `node = 1` | `indegree[1]++` → 0→**1** | `[0, 1, 0, 0, 0, 0]` |
+| `i = 4` | `[1]` | `node = 1` | `indegree[1]++` → 1→**2** | `[0, 2, 0, 0, 0, 0]` |
+| `i = 5` | `[0, 2]` | `node = 0` | `indegree[0]++` → 0→**1** | `[1, 2, 0, 0, 0, 0]` |
+| | | `node = 2` | `indegree[2]++` → 0→**1** | `[1, 2, 1, 0, 0, 0]` |
+
+**Final indegree:** `[1, 2, 1, 0, 0, 0]` ✅
 
 **Step 2 — Initialize Queue with indegree 0 nodes:**
 
