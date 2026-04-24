@@ -120,3 +120,5 @@ const graph = [
 
 console.log(dijkstraOptimized(graph, 0));
 // Output: [0, 3, 1, 4, 7]
+
+export default MinHeap
