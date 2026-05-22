@@ -30,7 +30,7 @@ var detectCycleInUndirectedGraph = function (edges) {
             if (!visited.has(neighbour)) {
                 return dfs(neighbour, currentNode);
             } else if (neighbour !== parentNode) {
-                return true;
+                return true; // this means its a parent node
             }
         }
         return false;

@@ -53,177 +53,135 @@ The only difference: **some steps are blocked** (invalid codes like `0` or `37`)
 
 ---
 
-## 3. Building the DP Formula — Explained With an Example
+## 3. Brute Force Solution (Pure Recursion)
 
-### What does `dp[i]` mean?
+Before jumping to DP, let's solve it the **simplest possible way** — just recursion, no memoization, no table.
 
-`dp[i]` = **number of ways to decode the first `i` characters** of the string.
+### Building the Intuition From an Example
 
-Our goal is to find `dp[n]` where `n` is the length of the string.
+Let's think through `s = "226"` and **discover** the recursive structure naturally — before writing any code.
 
-### Let's Build the Intuition Step-by-Step with `s = "226"`
+**The question:** "How many ways can we decode `"226"`?"
 
-Instead of jumping to the formula, let's **discover** it by asking: at each position, what are my options?
+This feels hard to answer all at once. So instead of thinking about the whole string, let's ask a smarter question:
+
+> **"In any valid decoding of `"226"`, what was the LAST letter?"**
+
+The last letter must have come from either:
+- **The last 1 digit** of the string: `"6"` → maps to F ✅ (6 is in [1–9])
+- **The last 2 digits** of the string: `"26"` → maps to Z ✅ (26 is in [10–26])
+
+Can the last letter come from the last 3 digits (`"226"`)? No — 226 > 26, so no letter maps to it.
+
+So every valid decoding of `"226"` must end in either **F** or **Z**. Now for each case, ask: **"What comes before that last letter?"**
+
+```
+Case 1: Last letter is F (from peeling "6")
+  → The remaining part before it is "22"
+  → How many ways to decode "22"? → SAME problem, smaller input!
+
+Case 2: Last letter is Z (from peeling "26")
+  → The remaining part before it is "2"
+  → How many ways to decode "2"? → SAME problem, smaller input!
+
+Total: ways("226") = ways("22") + ways("2")
+```
+
+We've reduced the original problem into **two smaller problems of the same type**. That's recursion!
+
+#### Apply the same thinking to the subproblems
+
+**For `ways("22")`:**
+> "What was the last letter in any valid decoding of `"22"`?"
+- Last 1 digit: `"2"` → B ✅ → remaining part is `"2"` → `ways("2")`
+- Last 2 digits: `"22"` → V ✅ (22 is in [10–26]) → remaining part is `""` → `ways("")`
+- `ways("22") = ways("2") + ways("")`
+
+**For `ways("2")`:**
+> "What was the last letter in any valid decoding of `"2"`?"
+- Last 1 digit: `"2"` → B ✅ → remaining part is `""` → `ways("")`
+- Last 2 digits: only 1 char in the string, can't peel 2 → no contribution
+- `ways("2") = ways("")`
+
+**For `ways("")`:**
+> The string is empty — we successfully decoded every digit.
+> This means we found **1 complete valid decoding**. Return **1**.
+
+#### Filling back up (bottom of the call tree → top)
+
+```
+ways("") = 1                                   ← base case: fully decoded
+ways("2") = ways("") = 1                       ← one way: "2" → B
+ways("22") = ways("2") + ways("") = 1 + 1 = 2  ← "BB" and "V"
+ways("226") = ways("22") + ways("2") = 2 + 1 = 3 ✅
+```
+
+We found the answer 3 **just by repeatedly asking "what was the last letter, and what came before it?"** — that single question drives the entire recursion.
 
 ---
 
-#### Step 1: `dp[0]` — The empty string `""`
+### When Can We NOT Peel?
 
-How many ways to decode nothing? **1 way** (do nothing).
+Two guards block the peeling and make some paths return 0:
 
-> This feels weird, but it's a necessary **seed**. You'll see why in Step 3.
+**Guard 1 — The last digit is `'0'`:**
 
-```
-dp[0] = 1       Decodings of "": { "" }     (1 way — the empty decoding)
-```
-
----
-
-#### Step 2: `dp[1]` — The string `"2"`
-
-The first character is `'2'`. Is it a valid single digit? Yes (`2` → B).
+`'0'` has no letter mapping. If we tried to peel it as a single digit, we'd be claiming some letter maps to 0 — which is false. So we skip the 1-digit peel entirely.
 
 ```
-dp[1] = 1       Decodings of "2": { "B" }    (1 way)
+ways("30"):
+  Last 1 digit = "0" → blocked ❌ (no letter maps to 0)
+  Last 2 digits = "30" → 30 > 26 → blocked ❌
+  ways("30") = 0
 ```
 
----
+**Guard 2 — The last two digits are outside [10, 26]:**
 
-#### Step 3: `dp[2]` — The string `"22"`
+Two-digit codes are valid only for `10` through `26`. Anything outside this range (e.g., `"06"`, `"27"`, `"99"`) has no letter mapping.
 
-Now we're at the second character. Here's where the **two choices** appear:
-
-**Choice 1 — Take the last 1 digit as its own letter:**
 ```
-Take "2" (the 2nd char) as a single letter → B
-This means the part BEFORE it, "2", must already be decoded.
-How many ways to decode "2"?  That's dp[1] = 1  → { "B" }
-So we get: each decoding of "2" + "B" at the end  →  { "B" + "B" } = { "BB" }
-```
-
-**Choice 2 — Take the last 2 digits as one letter:**
-```
-Take "22" (chars 1 & 2 together) as one letter → V (22 is in [10,26] ✅)
-This means the part BEFORE them, "", must already be decoded.
-How many ways to decode ""?  That's dp[0] = 1  → { "" }
-So we get: each decoding of "" + "V" at the end  →  { "" + "V" } = { "V" }
-```
-
-> **THIS is why dp[0] = 1 matters!** If dp[0] were 0, we'd lose the "V" decoding entirely.
-
-**Combining both choices:**
-```
-dp[2] = dp[1] + dp[0] = 1 + 1 = 2
-Decodings of "22": { "BB", "V" }    (2 ways)
+ways("227"):
+  Last 1 digit = "7" → B ✅ → ways("22")
+  Last 2 digits = "27" → 27 > 26 → blocked ❌
+  ways("227") = ways("22") = 2   (only [1, 1, 7] path survives the two-digit check)
 ```
 
 ---
 
-#### Step 4: `dp[3]` — The full string `"226"`
+### The Algorithm We Just Derived
 
-Same logic again — what are my choices for the **last** character(s)?
+From the example above, the pattern is clear. At every call, ask "what was the last letter?" — peel it off, recurse on the rest, and sum valid results:
 
-**Choice 1 — Take the last 1 digit `"6"` as its own letter:**
 ```
-Take "6" → F
-The part BEFORE it is "22", which has dp[2] = 2 decodings → { "BB", "V" }
-So we get: { "BB"+"F", "V"+"F" } = { "BBF", "VF" }
-→ contributes dp[2] = 2 ways
+function findDecodingWays(remainingString):
+
+    BASE CASES:
+    1. if remainingString === '' → return 1   (decoded everything, found a valid way!)
+    2. if remainingString === '0' → return 0  (lone '0' has no letter mapping)
+
+    Let n    = length of remainingString
+    Let oneDigit = last 1 character          (could be this letter)
+    Let twoDigit = last 2 characters         (could be this letter)
+
+    RECURSIVE CASE:
+    ways = 0
+
+    if oneDigit is NOT '0':            ← peel last 1 digit as a single letter
+        ways += findDecodingWays(remainingString without last 1 char)
+
+    if twoDigit is in [10, 26]:        ← peel last 2 digits as one letter
+        ways += findDecodingWays(remainingString without last 2 chars)
+
+    return ways
 ```
 
-**Choice 2 — Take the last 2 digits `"26"` as one letter:**
-```
-Take "26" → Z (26 is in [10,26] ✅)
-The part BEFORE them is "2", which has dp[1] = 1 decoding → { "B" }
-So we get: { "B"+"Z" } = { "BZ" }
-→ contributes dp[1] = 1 way
-```
-
-**Combining both choices:**
-```
-dp[3] = dp[2] + dp[1] = 2 + 1 = 3
-Decodings of "226": { "BBF", "VF", "BZ" }    (3 ways) ✅
-```
+> **Notice:** the call `findDecodingWays(s)` on the full string is the starting point. It peels from the back, calls itself on the shorter prefix, and those calls peel further back — until we reach `""` (success) or `"0"` (dead end).
 
 ---
-
-### Now the Formula Makes Sense!
-
-After seeing the example, the formula just says:
-
-```
-dp[i] = 0  (start with zero, then add valid choices)
-
-Choice 1: Can the last digit stand alone as a letter? (is it 1–9?)
-    YES → dp[i] += dp[i-1]
-    Meaning: "Take every way to decode the part BEFORE this digit,
-              and add this new letter at the end"
-
-Choice 2: Can the last TWO digits form a letter together? (is it 10–26?)
-    YES → dp[i] += dp[i-2]
-    Meaning: "Take every way to decode the part BEFORE these 2 digits,
-              and add this new letter at the end"
-```
-
-**The KEY insight:** `dp[i-1]` and `dp[i-2]` already contain ALL the ways to decode the earlier part. We don't need to recount them — we just **extend** each of those existing decodings with one more letter.
-
-### Visualizing it:
-
-```
-String:    "  2   2   6  "
-Index:      0   1   2
-
-dp[3] asks: "How many ways to decode ALL 3 characters?"
-
-Option A: [  decode "22" somehow  ] + [ "6" as F ]
-           ←── dp[2] ways ──→        ← 1 letter →
-           { "BB", "V" }          +     "F"
-           = { "BBF", "VF" }      →  dp[2] = 2 ways
-
-Option B: [  decode "2" somehow   ] + [ "26" as Z ]
-           ←── dp[1] ways ──→        ← 1 letter  →
-           { "B" }                +     "Z"
-           = { "BZ" }             →  dp[1] = 1 way
-
-Total: dp[3] = 2 + 1 = 3
-```
-
-### Base Cases
-
-#### Why `dp[0] = 1`? — It's reverse-engineered, not intuitive!
-
-"1 way to decode an empty string" sounds weird. That's because `dp[0] = 1` is **NOT** derived from real-world logic. It's **reverse-engineered** from what the formula needs to produce correct results.
-
-**Proof:** Take `s = "12"`. We know the answer is `2` (`"AB"` and `"L"`).
-
-```
-dp[1] = 1  (one way to decode "1" → "A")
-dp[2] = ?  (we want this to be 2)
-
-Apply the formula at i = 2:
-  oneDigit = "2" → valid  → dp[2] += dp[1]  → dp[2] = 1
-  twoDigit = "12" → valid → dp[2] += dp[0]  → dp[2] = 1 + dp[0]
-
-We need dp[2] = 2
-So:  1 + dp[0] = 2  →  dp[0] MUST be 1
-```
-
-**`dp[0] = 1` is the only value that makes the formula give correct answers.** It's a mathematical seed — don't try to give it real-world meaning. Just know: **the recurrence breaks without it.**
-
-#### Why `dp[1] = 1` (or `0`)?
-
-- If `s[0] != '0'` → `dp[1] = 1` (one valid letter)
-- If `s[0] == '0'` → `dp[1] = 0` (no letter for `0`, so 0 ways)
-
----
-
-## 4. Brute Force Solution (Pure Recursion)
-
-Before jumping to DP, let's solve it the **simplest possible way** — just recursion, no memoization, no table. This solution directly mirrors the recurrence: at every step, try both choices (take 1 digit, take 2 digits) and sum up the valid ways.
 
 ### The Idea — Shrink From the Back
 
-Instead of building answers from index 0 to n (like tabulation does), this approach **chops digits off the end** of the string and recurses on what's left.
+To summarise: instead of building answers from index 0 to n (like tabulation does), this approach **peels digits off the end** of the string and recurses on the remaining prefix.
 
 > `findDecodingWays(s)` = "How many ways to decode this string `s`?"
 >
@@ -279,7 +237,7 @@ This is exactly why we add memoization in the top-down DP version.
 
 ---
 
-## 5. Dry Run — Brute Force
+## 4. Dry Run — Brute Force
 
 **How to read these:** At every call `f(x)`, we try 2 things:
 1. Peel the **last digit** off `x` (if it's not `'0'`) and recurse on what's left.
@@ -360,11 +318,23 @@ Then we **add** the results together. Whenever we reach `f("")` we return `1` (a
 - `f("226") → f("22") → f("")` (via 2-digit peel `"22"`) : peel `"6"`, then `"22"` = **"VF"**
 - `f("226") → f("2") → f("")` (via 2-digit peel `"26"`) : peel `"26"`, then `"2"` = **"BZ"**
 
-> ⚠ **The inefficiency:** `f("2")` appears **twice** in the tree — once under `f("22")` and once directly under `f("226")`. The brute force recomputes it both times. For a longer input this duplication grows exponentially, which is exactly what memoization (Section 8) fixes.
+> ⚠ **The inefficiency:** `f("2")` appears **twice** in the tree — once under `f("22")` and once directly under `f("226")`. The brute force recomputes it both times. For a longer input this duplication grows exponentially, which is exactly what memoization (Section 7) fixes.
 
 ---
 
-## 6. Bottom-Up Solution (Tabulation)
+## 5. Bottom-Up Solution (Tabulation)
+
+### The DP Array
+
+`dp[i]` = **number of ways to decode the first `i` characters** of the string. Goal: compute `dp[n]`.
+
+**Base cases:**
+
+`dp[0] = 1` — the empty prefix has exactly 1 decoding (decode nothing). This feels odd, but it's the mathematical seed the recurrence needs. Proof: for `s = "12"` the answer is 2. At `i = 2`, the two-digit transition adds `dp[0]` — if `dp[0]` were 0, the `"L"` decoding would vanish entirely. `dp[0] = 1` is the only value that keeps the formula correct.
+
+`dp[1]` — depends on the first character: `1` if `s[0] != '0'`, else `0`.
+
+---
 
 ```js
 var numDecodings = function (s) {
@@ -401,7 +371,7 @@ var numDecodings = function (s) {
 
 ---
 
-## 7. Dry Run — Bottom-Up
+## 6. Dry Run — Bottom-Up
 
 ### Example 1: `s = "12"`
 
@@ -454,7 +424,7 @@ No DP even needed — a string starting with `0` is always invalid.
 
 ---
 
-## 8. Top-Down Solution (Recursion + Memoization)
+## 7. Top-Down Solution (Recursion + Memoization)
 
 This is the **brute force from Section 4 with one tiny addition**: a cache (`dp` object) keyed on the remaining substring. Every time we finish computing `findDecodingWays(x)`, we stash the answer in `dp[x]`. Next time someone asks for the same substring, we return the cached value instantly.
 
@@ -532,7 +502,7 @@ Compare to the brute force trace: `f("2")` was **recomputed** there. Here it's c
 
 ---
 
-## 9. Complexity
+## 8. Complexity
 
 | Approach | Time | Space |
 |----------|------|-------|
@@ -544,7 +514,7 @@ Top-down and bottom-up solve the **same n subproblems**, just in opposite direct
 
 ---
 
-## 10. Brute Force vs Top-Down vs Bottom-Up — Quick Comparison
+## 9. Brute Force vs Top-Down vs Bottom-Up — Quick Comparison
 
 | Aspect | Brute Force | Top-Down | Bottom-Up |
 |--------|-------------|----------|-----------|
@@ -557,7 +527,7 @@ Top-down and bottom-up solve the **same n subproblems**, just in opposite direct
 
 ---
 
-## 11. Common Pitfalls & Edge Cases
+## 10. Common Pitfalls & Edge Cases
 
 1. **`'0'` at the start** → answer is always `0`. Return early.
 
@@ -571,7 +541,7 @@ Top-down and bottom-up solve the **same n subproblems**, just in opposite direct
 
 ---
 
-## 12. The "Climbing Stairs" Connection
+## 11. The "Climbing Stairs" Connection
 
 If you've solved [Climbing Stairs (LC 70)](https://leetcode.com/problems/climbing-stairs/), Decode Ways is **the same pattern** with added validity checks:
 
