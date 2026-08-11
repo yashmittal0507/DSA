@@ -60,14 +60,14 @@ Solve these questions **in order** (phase by phase). Each phase builds on the pr
 
 | # | Problem | LeetCode | Difficulty | Frequency | Companies | Key Concept | Completed Status |
 |---|---------|----------|------------|-----------|-----------|-------------|------------------|
-| 19 | Number of Provinces (redo with Union-Find) | [547](https://leetcode.com/problems/number-of-provinces/) | Medium | 🔥🔥🔥🔥 | Amazon, Google, Microsoft | Union-Find basics | |
-| 20 | Redundant Connection (redo with Union-Find) | [684](https://leetcode.com/problems/redundant-connection/) | Medium | 🔥🔥🔥 | Google, Amazon | Union-Find cycle detection | |
-| 21 | Accounts Merge | [721](https://leetcode.com/problems/accounts-merge/) | Medium | 🔥🔥🔥🔥🔥 | Meta, Google, Amazon, Microsoft | Union-Find + HashMap | |
-| 22 | Longest Consecutive Sequence | [128](https://leetcode.com/problems/longest-consecutive-sequence/) | Medium | 🔥🔥🔥🔥 | Google, Amazon, Meta | Union-Find / HashSet | |
+| 19 | Number of Provinces (redo with Union-Find) | [547](https://leetcode.com/problems/number-of-provinces/) | Medium | 🔥🔥🔥🔥 | Amazon, Google, Microsoft | Union-Find basics | ✅ |
+| 20 | Redundant Connection (redo with Union-Find) | [684](https://leetcode.com/problems/redundant-connection/) | Medium | 🔥🔥🔥 | Google, Amazon | Union-Find cycle detection | ✅ |
+| 21 | Accounts Merge | [721](https://leetcode.com/problems/accounts-merge/) | Medium | 🔥🔥🔥🔥🔥 | Meta, Google, Amazon, Microsoft | Union-Find + HashMap | ✅ |
+| 22 | Longest Consecutive Sequence | [128](https://leetcode.com/problems/longest-consecutive-sequence/) | Medium | 🔥🔥🔥🔥 | Google, Amazon, Meta | Union-Find / HashSet | ✅ |
 | 23 | Number of Operations to Make Network Connected | [1319](https://leetcode.com/problems/number-of-operations-to-make-network-connected/) | Medium | 🔥🔥🔥 | Google, Microsoft | Union-Find + edge counting | |
 | 24 | Most Stones Removed with Same Row or Column | [947](https://leetcode.com/problems/most-stones-removed-with-same-row-or-column/) | Medium | 🔥🔥🔥 | Google, Amazon | Union-Find | |
 | 25 | Smallest String With Swaps | [1202](https://leetcode.com/problems/smallest-string-with-swaps/) | Medium | 🔥🔥🔥 | Amazon, Google | Union-Find + sorting within components | |
-| 26 | Number of Islands II | [305](https://leetcode.com/problems/number-of-islands-ii/) | Hard | 🔥🔥🔥🔥 | Google, Amazon, Meta | Union-Find + dynamic connectivity | |
+| 26 | Number of Islands II | [305](https://leetcode.com/problems/number-of-islands-ii/) | Hard | 🔥🔥🔥🔥 | Google, Amazon, Meta | Union-Find + dynamic connectivity | ✅ |
 
 ### After Phase 3 you should be comfortable with:
 - [x] Implementing Union-Find with path compression and union by rank
