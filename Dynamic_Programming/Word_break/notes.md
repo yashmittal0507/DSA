@@ -218,6 +218,30 @@ def wordBreak(s, wordDict):
     return canBreak(0)
 ```
 
+### Code (Brute Force — JavaScript)
+
+```javascript
+var wordBreak = function(s, wordDict) {
+    const wordSet = new Set(wordDict);
+    const n = s.length;
+
+    function canBreak(start) {
+        if (start === n) return true;          // used entire string
+
+        for (let end = start + 1; end <= n; end++) {
+            const prefix = s.slice(start, end);
+            if (wordSet.has(prefix)) {
+                if (canBreak(end)) return true; // try to break the rest
+            }
+        }
+
+        return false;
+    }
+
+    return canBreak(0);
+};
+```
+
 ---
 
 ### ❓ Why `set(wordDict)` and not just use `wordDict` directly?
@@ -537,57 +561,230 @@ def wordBreak(s, wordDict):
     return canBreak(0)
 ```
 
+### Code (Top-Down Memoization — JavaScript)
+
+```javascript
+var wordBreak = function(s, wordDict) {
+    const wordSet = new Set(wordDict);
+    const n = s.length;
+    const memo = new Map();
+
+    function canBreak(start) {
+        if (start === n) return true;
+        if (memo.has(start)) return memo.get(start);  // cache hit!
+
+        for (let end = start + 1; end <= n; end++) {
+            if (wordSet.has(s.slice(start, end))) {
+                if (canBreak(end)) {
+                    memo.set(start, true);
+                    return true;
+                }
+            }
+        }
+
+        memo.set(start, false);
+        return false;
+    }
+
+    return canBreak(0);
+};
+```
+
 **Time:** O(n² × m) where n = len(s), m = avg word length (for substring comparison)
 **Space:** O(n) for memo + O(n) call stack
 
 ---
 
+## Dry Run: Top-Down Memoization on Example 1
+
+> `s = "leetcode"` (n=8), `wordDict = ["leet", "code"]`
+> `wordSet = {"leet", "code"}`, `memo = {} (empty Map)`
+> Expected: `true`
+
+```
+canBreak(0) — checking s[0:] = "leetcode"
+│  memo.has(0)? No → compute
+│
+│  Loop: end goes from 1 to 8
+│  end=1 → s.slice(0,1) = "l"        → wordSet.has("l")? No  ❌
+│  end=2 → s.slice(0,2) = "le"       → wordSet.has("le")? No  ❌
+│  end=3 → s.slice(0,3) = "lee"      → wordSet.has("lee")? No  ❌
+│  end=4 → s.slice(0,4) = "leet"     → wordSet.has("leet")? Yes ✅
+│     → call canBreak(4)
+│
+│     canBreak(4) — checking s[4:] = "code"
+│     │  memo.has(4)? No → compute
+│     │
+│     │  Loop: end goes from 5 to 8
+│     │  end=5 → s.slice(4,5) = "c"      → wordSet.has("c")? No  ❌
+│     │  end=6 → s.slice(4,6) = "co"     → wordSet.has("co")? No  ❌
+│     │  end=7 → s.slice(4,7) = "cod"    → wordSet.has("cod")? No  ❌
+│     │  end=8 → s.slice(4,8) = "code"   → wordSet.has("code")? Yes ✅
+│     │     → call canBreak(8)
+│     │
+│     │     canBreak(8) — start === n (8 === 8)
+│     │     │  return true ✅
+│     │
+│     │  canBreak(8) returned true
+│     │  memo.set(4, true)    → memo = {4: true}
+│     │  return true ✅
+│
+│  canBreak(4) returned true
+│  memo.set(0, true)    → memo = {4: true, 0: true}
+│  return true ✅
+
+Final answer: true ✅
+Final memo state: {4: true, 0: true}
+```
+
+---
+
+## Dry Run: Top-Down Memoization on Example 2
+
+> `s = "applepenapple"` (n=13), `wordDict = ["apple", "pen"]`
+> `wordSet = {"apple", "pen"}`, `memo = {} (empty Map)`
+> Expected: `true`
+
+```
+canBreak(0) — checking s[0:] = "applepenapple"
+│  memo.has(0)? No → compute
+│
+│  Loop: end goes from 1 to 13
+│  end=1 → "a"      → No  ❌
+│  end=2 → "ap"     → No  ❌
+│  end=3 → "app"    → No  ❌
+│  end=4 → "appl"   → No  ❌
+│  end=5 → "apple"  → Yes ✅
+│     → call canBreak(5)
+│
+│     canBreak(5) — checking s[5:] = "penapple"
+│     │  memo.has(5)? No → compute
+│     │
+│     │  Loop: end goes from 6 to 13
+│     │  end=6 → "p"     → No  ❌
+│     │  end=7 → "pe"    → No  ❌
+│     │  end=8 → "pen"   → Yes ✅
+│     │     → call canBreak(8)
+│     │
+│     │     canBreak(8) — checking s[8:] = "apple"
+│     │     │  memo.has(8)? No → compute
+│     │     │
+│     │     │  Loop: end goes from 9 to 13
+│     │     │  end=9  → "a"      → No  ❌
+│     │     │  end=10 → "ap"     → No  ❌
+│     │     │  end=11 → "app"    → No  ❌
+│     │     │  end=12 → "appl"   → No  ❌
+│     │     │  end=13 → "apple"  → Yes ✅
+│     │     │     → call canBreak(13)
+│     │     │
+│     │     │     canBreak(13) — start === n (13 === 13)
+│     │     │     │  return true ✅
+│     │     │
+│     │     │  canBreak(13) returned true
+│     │     │  memo.set(8, true)    → memo = {8: true}
+│     │     │  return true ✅
+│     │
+│     │  canBreak(8) returned true
+│     │  memo.set(5, true)    → memo = {8: true, 5: true}
+│     │  return true ✅
+│
+│  canBreak(5) returned true
+│  memo.set(0, true)    → memo = {8: true, 5: true, 0: true}
+│  return true ✅
+
+Final answer: true ✅
+Split found: "apple" + "pen" + "apple" (word "apple" reused!)
+Final memo state: {8: true, 5: true, 0: true}
+```
+
+---
+
 ## Dry Run: Top-Down Memoization on Example 3
 
-> `s = "catsandog"`, `wordDict = ["cats", "dog", "sand", "and", "cat"]`
-> `memo = {}` at start
+> `s = "catsandog"` (n=9), `wordDict = ["cats", "dog", "sand", "and", "cat"]`
+> `wordSet = {"cats", "dog", "sand", "and", "cat"}`, `memo = {} (empty Map)`
+> Expected: `false`
 
 ```
-🟢 CALL canBreak(0)  → s[0:] = "catsandog"
-   memo miss → compute
-   try "cat" → ✅ → call canBreak(3)
-
-     🟢 CALL canBreak(3)  → s[3:] = "sandog"
-        memo miss → compute
-        try "sand" → ✅ → call canBreak(7)
-
-          🟢 CALL canBreak(7)  → s[7:] = "og"
-             memo miss → compute
-             try "o"  → ❌
-             try "og" → ❌
-             💾 memo[7] = false
-             return false ❌
-
-        No more matches in "sandog"
-        💾 memo[3] = false
-        return false ❌
-
-   try "cats" → ✅ → call canBreak(4)
-
-     🟢 CALL canBreak(4)  → s[4:] = "andog"
-        memo miss → compute
-        try "and" → ✅ → call canBreak(7)
-
-          ⚡ CACHE HIT! memo[7] = false → return false immediately!
-             (No need to recompute "og" again)
-
-        No more matches in "andog"
-        💾 memo[4] = false
-        return false ❌
-
-   No more matching prefixes from index 0
-   💾 memo[0] = false
-   return false ❌
+canBreak(0) — checking s[0:] = "catsandog"
+│  memo.has(0)? No → compute
+│
+│  Loop: end goes from 1 to 9
+│  end=1 → "c"     → No  ❌
+│  end=2 → "ca"    → No  ❌
+│  end=3 → "cat"   → Yes ✅
+│     → call canBreak(3)
+│
+│     canBreak(3) — checking s[3:] = "sandog"
+│     │  memo.has(3)? No → compute
+│     │
+│     │  Loop: end goes from 4 to 9
+│     │  end=4 → "s"      → No  ❌
+│     │  end=5 → "sa"     → No  ❌
+│     │  end=6 → "san"    → No  ❌
+│     │  end=7 → "sand"   → Yes ✅
+│     │     → call canBreak(7)
+│     │
+│     │     canBreak(7) — checking s[7:] = "og"
+│     │     │  memo.has(7)? No → compute
+│     │     │
+│     │     │  Loop: end goes from 8 to 9
+│     │     │  end=8 → "o"   → No  ❌
+│     │     │  end=9 → "og"  → No  ❌
+│     │     │
+│     │     │  Loop finished, no match found
+│     │     │  memo.set(7, false)    → memo = {7: false}
+│     │     │  return false ❌
+│     │
+│     │  canBreak(7) returned false → loop continues in canBreak(3)
+│     │  end=8 → "sando"  → No  ❌
+│     │  end=9 → "sandog" → No  ❌
+│     │
+│     │  Loop finished, no match found
+│     │  memo.set(3, false)    → memo = {7: false, 3: false}
+│     │  return false ❌
+│
+│  canBreak(3) returned false → loop continues in canBreak(0)
+│  end=4 → "cats"  → Yes ✅
+│     → call canBreak(4)
+│
+│     canBreak(4) — checking s[4:] = "andog"
+│     │  memo.has(4)? No → compute
+│     │
+│     │  Loop: end goes from 5 to 9
+│     │  end=5 → "a"     → No  ❌
+│     │  end=6 → "an"    → No  ❌
+│     │  end=7 → "and"   → Yes ✅
+│     │     → call canBreak(7)
+│     │
+│     │     ⚡ CACHE HIT! memo.has(7) = true
+│     │     memo.get(7) = false → return false immediately!
+│     │     (Saved recomputing "og" — already know it fails)
+│     │
+│     │  canBreak(7) returned false → loop continues in canBreak(4)
+│     │  end=8 → "ando"  → No  ❌
+│     │  end=9 → "andog" → No  ❌
+│     │
+│     │  Loop finished, no match found
+│     │  memo.set(4, false)    → memo = {7: false, 3: false, 4: false}
+│     │  return false ❌
+│
+│  canBreak(4) returned false → loop continues in canBreak(0)
+│  end=5 → "catsa"     → No  ❌
+│  end=6 → "catsan"    → No  ❌
+│  end=7 → "catsand"   → No  ❌
+│  end=8 → "catsando"  → No  ❌
+│  end=9 → "catsandog" → No  ❌
+│
+│  Loop finished, no match found
+│  memo.set(0, false)    → memo = {7: false, 3: false, 4: false, 0: false}
+│  return false ❌
 
 Final answer: false ✅
+Final memo state: {7: false, 3: false, 4: false, 0: false}
 ```
 
-**See the savings?** When we hit `canBreak(7)` the second time (from `canBreak(4)`), we instantly returned `false` from memo — no recomputation needed!
+**Key savings from memoization:** When `canBreak(4)` tried `"and"` and called `canBreak(7)`, instead of recomputing whether `"og"` can be broken (like brute force would), it instantly got `false` from the memo cache. With longer strings, these savings grow exponentially.
 
 ---
 

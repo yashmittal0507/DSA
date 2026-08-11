@@ -178,18 +178,18 @@
 
 **Goal:** Master the 4 traversals (recursive + iterative) and basic tree properties. These unlock every other tree problem.
 
-| Day | # | Problem | Pattern | Link |
-|-----|---|---------|---------|------|
-| 1 | 144 | Binary Tree Preorder Traversal | DFS (Root-L-R) | [LeetCode 144](https://leetcode.com/problems/binary-tree-preorder-traversal/) |
-| 1 | 94  | Binary Tree Inorder Traversal | DFS (L-Root-R) | [LeetCode 94](https://leetcode.com/problems/binary-tree-inorder-traversal/) |
-| 2 | 145 | Binary Tree Postorder Traversal | DFS (L-R-Root) | [LeetCode 145](https://leetcode.com/problems/binary-tree-postorder-traversal/) |
-| 2 | 102 | Binary Tree Level Order Traversal | BFS (Queue) | [LeetCode 102](https://leetcode.com/problems/binary-tree-level-order-traversal/) |
-| 3 | 104 | Maximum Depth of Binary Tree | DFS / Recursion | [LeetCode 104](https://leetcode.com/problems/maximum-depth-of-binary-tree/) |
-| 3 | 111 | Minimum Depth of Binary Tree | BFS / DFS | [LeetCode 111](https://leetcode.com/problems/minimum-depth-of-binary-tree/) |
-| 4 | 226 | Invert Binary Tree | Recursion | [LeetCode 226](https://leetcode.com/problems/invert-binary-tree/) |
-| 4 | 100 | Same Tree | Tree Comparison | [LeetCode 100](https://leetcode.com/problems/same-tree/) |
-| 5 | 101 | Symmetric Tree | Recursion / BFS | [LeetCode 101](https://leetcode.com/problems/symmetric-tree/) |
-| 5 | 543 | Diameter of Binary Tree | DFS / Height | [LeetCode 543](https://leetcode.com/problems/diameter-of-binary-tree/) |
+| Day | # | Problem | Pattern | Level | Frequency | Link | Completed Status |
+|-----|---|---------|---------|-------|-----------|------|------------------|
+| 1 | 144 | Binary Tree Preorder Traversal | DFS (Root-L-R) | Easy | 🟡 Medium | [LeetCode 144](https://leetcode.com/problems/binary-tree-preorder-traversal/) |  ✅ |
+| 1 | 94  | Binary Tree Inorder Traversal | DFS (L-Root-R) | Easy | 🟡 Medium | [LeetCode 94](https://leetcode.com/problems/binary-tree-inorder-traversal/) | ✅ |
+| 2 | 145 | Binary Tree Postorder Traversal | DFS (L-R-Root) | Easy | 🟡 Medium | [LeetCode 145](https://leetcode.com/problems/binary-tree-postorder-traversal/) | ✅ |
+| 2 | 102 | Binary Tree Level Order Traversal | BFS (Queue) | Medium | 🔴 Very High | [LeetCode 102](https://leetcode.com/problems/binary-tree-level-order-traversal/) | ✅ |
+| 3 | 104 | Maximum Depth of Binary Tree | DFS / Recursion | Easy | 🔴 Very High | [LeetCode 104](https://leetcode.com/problems/maximum-depth-of-binary-tree/) | ✅ |
+| 3 | 111 | Minimum Depth of Binary Tree | BFS / DFS | Easy | 🟡 Medium | [LeetCode 111](https://leetcode.com/problems/minimum-depth-of-binary-tree/) | ✅ |
+| 4 | 226 | Invert Binary Tree | Recursion | Easy | 🔴 Very High | [LeetCode 226](https://leetcode.com/problems/invert-binary-tree/) | ✅ |
+| 4 | 100 | Same Tree | Tree Comparison | Easy | 🟡 Medium | [LeetCode 100](https://leetcode.com/problems/same-tree/) | ✅ |
+| 5 | 101 | Symmetric Tree | Recursion / BFS | Easy | 🔴 Very High | [LeetCode 101](https://leetcode.com/problems/symmetric-tree/) | ✅ |
+| 5 | 543 | Diameter of Binary Tree | DFS / Height | Easy | 🔴 Very High | [LeetCode 543](https://leetcode.com/problems/diameter-of-binary-tree/) | ✅ |
 
 **Week 1 Checkpoint:** You should be able to write iterative pre/in/post-order traversals from scratch in under 10 minutes.
 
@@ -199,21 +199,21 @@
 
 **Goal:** Practice "compute something while traversing" — height, balance, path sums. Key insight: post-order returns info up the tree.
 
-| Day | # | Problem | Pattern | Link |
-|-----|---|---------|---------|------|
-| 1 | 110 | Balanced Binary Tree | DFS (Height) | [LeetCode 110](https://leetcode.com/problems/balanced-binary-tree/) |
-| 1 | 572 | Subtree of Another Tree | Tree Comparison | [LeetCode 572](https://leetcode.com/problems/subtree-of-another-tree/) |
-| 2 | 617 | Merge Two Binary Trees | Recursion | [LeetCode 617](https://leetcode.com/problems/merge-two-binary-trees/) |
-| 2 | 112 | Path Sum | DFS | [LeetCode 112](https://leetcode.com/problems/path-sum/) |
-| 3 | 113 | Path Sum II | DFS / Backtracking | [LeetCode 113](https://leetcode.com/problems/path-sum-ii/) |
-| 3 | 257 | Binary Tree Paths | DFS / Backtracking | [LeetCode 257](https://leetcode.com/problems/binary-tree-paths/) |
-| 3 | 1448 | Count Good Nodes in Binary Tree 🆕 | DFS (Max Pass-down) | [LeetCode 1448](https://leetcode.com/problems/count-good-nodes-in-binary-tree/) |
-| 4 | 129 | Sum Root to Leaf Numbers | DFS / Path Tracking | [LeetCode 129](https://leetcode.com/problems/sum-root-to-leaf-numbers/) |
-| 4 | 404 | Sum of Left Leaves | DFS | [LeetCode 404](https://leetcode.com/problems/sum-of-left-leaves/) |
-| 4 | 1026 | Maximum Difference Between Node and Ancestor 🆕 | DFS (Min/Max Pass-down) | [LeetCode 1026](https://leetcode.com/problems/maximum-difference-between-node-and-ancestor/) |
-| 5 | 437 | Path Sum III | Prefix Sum + DFS | [LeetCode 437](https://leetcode.com/problems/path-sum-iii/) |
-| 5 | 988 | Smallest String Starting From Leaf | DFS | [LeetCode 988](https://leetcode.com/problems/smallest-string-starting-from-leaf/) |
-| 5 | 687 | Longest Univalue Path 🆕 | Post-order DFS | [LeetCode 687](https://leetcode.com/problems/longest-univalue-path/) |
+| Day | # | Problem | Pattern | Level | Frequency | Link | Completed Status |
+|-----|---|---------|---------|-------|-----------|------|------------------|
+| 1 | 110 | Balanced Binary Tree | DFS (Height) | Easy | 🟠 High | [LeetCode 110](https://leetcode.com/problems/balanced-binary-tree/) | ✅ |
+| 1 | 572 | Subtree of Another Tree | Tree Comparison | Easy | 🟠 High | [LeetCode 572](https://leetcode.com/problems/subtree-of-another-tree/) | ✅ |
+| 2 | 617 | Merge Two Binary Trees | Recursion | Easy | 🟠 High | [LeetCode 617](https://leetcode.com/problems/merge-two-binary-trees/) | ✅ |
+| 2 | 112 | Path Sum | DFS | Easy | 🟡 Medium | [LeetCode 112](https://leetcode.com/problems/path-sum/) | ✅ |
+| 3 | 113 | Path Sum II | DFS / Backtracking | Medium | 🟠 High | [LeetCode 113](https://leetcode.com/problems/path-sum-ii/) | ✅ |
+| 3 | 257 | Binary Tree Paths | DFS / Backtracking | Easy | 🟠 High | [LeetCode 257](https://leetcode.com/problems/binary-tree-paths/) | ✅ |
+| 3 | 1448 | Count Good Nodes in Binary Tree 🆕 | DFS (Max Pass-down) | Medium | 🟠 High | [LeetCode 1448](https://leetcode.com/problems/count-good-nodes-in-binary-tree/) | ✅ |
+| 4 | 129 | Sum Root to Leaf Numbers | DFS / Path Tracking | Medium | 🟠 High | [LeetCode 129](https://leetcode.com/problems/sum-root-to-leaf-numbers/) | ✅ |
+| 4 | 404 | Sum of Left Leaves | DFS | Easy | 🟡 Medium | [LeetCode 404](https://leetcode.com/problems/sum-of-left-leaves/) | ✅ |
+| 4 | 1026 | Maximum Difference Between Node and Ancestor 🆕 | DFS (Min/Max Pass-down) | Medium | 🟡 Medium | [LeetCode 1026](https://leetcode.com/problems/maximum-difference-between-node-and-ancestor/) | ❌ |
+| 5 | 437 | Path Sum III | Prefix Sum + DFS | Medium | 🟡 Medium | [LeetCode 437](https://leetcode.com/problems/path-sum-iii/) | ✅ |
+| 5 | 988 | Smallest String Starting From Leaf | DFS | Medium | 🟡 Medium | [LeetCode 988](https://leetcode.com/problems/smallest-string-starting-from-leaf/) | ❌ |
+| 5 | 687 | Longest Univalue Path 🆕 | Post-order DFS | Medium | 🟠 High | [LeetCode 687](https://leetcode.com/problems/longest-univalue-path/) | ❌ |
 
 **Week 2 Checkpoint:** Recognize "return value vs. global accumulator" — diameter (#543) is the canonical example.
 
@@ -223,23 +223,23 @@
 
 **Goal:** Level-order patterns and BST property exploitation (sorted via inorder).
 
-| Day | # | Problem | Pattern | Link |
-|-----|---|---------|---------|------|
-| 1 | 199 | Binary Tree Right Side View | BFS / DFS | [LeetCode 199](https://leetcode.com/problems/binary-tree-right-side-view/) |
-| 1 | 103 | Binary Tree Zigzag Level Order Traversal | BFS (Deque) | [LeetCode 103](https://leetcode.com/problems/binary-tree-zigzag-level-order-traversal/) |
-| 1 | 662 | Maximum Width of Binary Tree 🆕 | BFS + Index Math | [LeetCode 662](https://leetcode.com/problems/maximum-width-of-binary-tree/) |
-| 2 | 107 | Binary Tree Level Order Traversal II | BFS | [LeetCode 107](https://leetcode.com/problems/binary-tree-level-order-traversal-ii/) |
-| 2 | 637 | Average of Levels in Binary Tree | BFS | [LeetCode 637](https://leetcode.com/problems/average-of-levels-in-binary-tree/) |
-| 2 | 958 | Check Completeness of a Binary Tree 🆕 | BFS Validation | [LeetCode 958](https://leetcode.com/problems/check-completeness-of-a-binary-tree/) |
-| 3 | 314 | Binary Tree Vertical Order Traversal | BFS + HashMap | [LeetCode 314](https://leetcode.com/problems/binary-tree-vertical-order-traversal/) |
-| 3 | 116 | Populating Next Right Pointers in Each Node | BFS / Constant Space | [LeetCode 116](https://leetcode.com/problems/populating-next-right-pointers-in-each-node/) |
-| 3 | 117 | Populating Next Right Pointers in Each Node II 🆕 | BFS / Linking | [LeetCode 117](https://leetcode.com/problems/populating-next-right-pointers-in-each-node-ii/) |
-| 4 | 98  | Validate Binary Search Tree | Inorder / Recursion | [LeetCode 98](https://leetcode.com/problems/validate-binary-search-tree/) |
-| 4 | 700 | Search in a Binary Search Tree | BST Property | [LeetCode 700](https://leetcode.com/problems/search-in-a-binary-search-tree/) |
-| 4 | 530 | Minimum Absolute Difference in BST 🆕 | Inorder Traversal | [LeetCode 530](https://leetcode.com/problems/minimum-absolute-difference-in-bst/) |
-| 5 | 701 | Insert into a Binary Search Tree | BST Manipulation | [LeetCode 701](https://leetcode.com/problems/insert-into-a-binary-search-tree/) |
-| 5 | 230 | Kth Smallest Element in a BST | Inorder Traversal | [LeetCode 230](https://leetcode.com/problems/kth-smallest-element-in-a-bst/) |
-| 5 | 783 | Minimum Distance Between BST Nodes 🆕 | Inorder Traversal | [LeetCode 783](https://leetcode.com/problems/minimum-distance-between-bst-nodes/) |
+| Day | # | Problem | Pattern | Level | Frequency | Link | Completed Status |
+|-----|---|---------|---------|-------|-----------|------|------------------|
+| 1 | 199 | Binary Tree Right Side View | BFS / DFS | Medium | 🔴 Very High | [LeetCode 199](https://leetcode.com/problems/binary-tree-right-side-view/) | ❌ |
+| 1 | 103 | Binary Tree Zigzag Level Order Traversal | BFS (Deque) | Medium | 🔴 Very High | [LeetCode 103](https://leetcode.com/problems/binary-tree-zigzag-level-order-traversal/) | ❌ |
+| 1 | 662 | Maximum Width of Binary Tree 🆕 | BFS + Index Math | Medium | 🔴 Very High | [LeetCode 662](https://leetcode.com/problems/maximum-width-of-binary-tree/) | ❌ |
+| 2 | 107 | Binary Tree Level Order Traversal II | BFS | Medium | 🟡 Medium | [LeetCode 107](https://leetcode.com/problems/binary-tree-level-order-traversal-ii/) | ❌ |
+| 2 | 637 | Average of Levels in Binary Tree | BFS | Easy | 🟡 Medium | [LeetCode 637](https://leetcode.com/problems/average-of-levels-in-binary-tree/) | ❌ |
+| 2 | 958 | Check Completeness of a Binary Tree 🆕 | BFS Validation | Medium | 🟠 High | [LeetCode 958](https://leetcode.com/problems/check-completeness-of-a-binary-tree/) | ❌ |
+| 3 | 314 | Binary Tree Vertical Order Traversal | BFS + HashMap | Medium | 🔴 Very High | [LeetCode 314](https://leetcode.com/problems/binary-tree-vertical-order-traversal/) | ❌ |
+| 3 | 116 | Populating Next Right Pointers in Each Node | BFS / Constant Space | Medium | 🟠 High | [LeetCode 116](https://leetcode.com/problems/populating-next-right-pointers-in-each-node/) | ❌ |
+| 3 | 117 | Populating Next Right Pointers in Each Node II 🆕 | BFS / Linking | Medium | 🟠 High | [LeetCode 117](https://leetcode.com/problems/populating-next-right-pointers-in-each-node-ii/) | ❌ |
+| 4 | 98  | Validate Binary Search Tree | Inorder / Recursion | Medium | 🔴 Very High | [LeetCode 98](https://leetcode.com/problems/validate-binary-search-tree/) | ❌ |
+| 4 | 700 | Search in a Binary Search Tree | BST Property | Easy | 🟡 Medium | [LeetCode 700](https://leetcode.com/problems/search-in-a-binary-search-tree/) | ❌ |
+| 4 | 530 | Minimum Absolute Difference in BST 🆕 | Inorder Traversal | Easy | 🟡 Medium | [LeetCode 530](https://leetcode.com/problems/minimum-absolute-difference-in-bst/) | ❌ |
+| 5 | 701 | Insert into a Binary Search Tree | BST Manipulation | Medium | 🟡 Medium | [LeetCode 701](https://leetcode.com/problems/insert-into-a-binary-search-tree/) | ❌ |
+| 5 | 230 | Kth Smallest Element in a BST | Inorder Traversal | Medium | 🟠 High | [LeetCode 230](https://leetcode.com/problems/kth-smallest-element-in-a-bst/) | ❌ |
+| 5 | 783 | Minimum Distance Between BST Nodes 🆕 | Inorder Traversal | Easy | 🟡 Medium | [LeetCode 783](https://leetcode.com/problems/minimum-distance-between-bst-nodes/) | ❌ |
 
 **Week 3 Checkpoint:** Inorder of a BST is sorted — use this for #98, #230, and #173.
 
@@ -249,21 +249,21 @@
 
 **Goal:** High-frequency interview patterns: ancestors, building trees from arrays, BST manipulation.
 
-| Day | # | Problem | Pattern | Link |
-|-----|---|---------|---------|------|
-| 1 | 235 | Lowest Common Ancestor of a BST | BST Property | [LeetCode 235](https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/) |
-| 1 | 236 | Lowest Common Ancestor of a Binary Tree | DFS / Recursion | [LeetCode 236](https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree/) |
-| 2 | 1644 | LCA of Binary Tree II (nodes may not exist) | DFS | [LeetCode 1644](https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree-ii/) |
-| 2 | 108 | Convert Sorted Array to BST | Binary Search + Tree | [LeetCode 108](https://leetcode.com/problems/convert-sorted-array-to-binary-search-tree/) |
-| 2 | 1382 | Balance a Binary Search Tree 🆕 | Inorder + Build BST | [LeetCode 1382](https://leetcode.com/problems/balance-a-binary-search-tree/) |
-| 3 | 105 | Construct Binary Tree from Preorder & Inorder | Divide & Conquer | [LeetCode 105](https://leetcode.com/problems/construct-binary-tree-from-preorder-and-inorder-traversal/) |
-| 3 | 106 | Construct Binary Tree from Inorder & Postorder | Divide & Conquer | [LeetCode 106](https://leetcode.com/problems/construct-binary-tree-from-inorder-and-postorder-traversal/) |
-| 4 | 173 | Binary Search Tree Iterator | Inorder (Iterative) | [LeetCode 173](https://leetcode.com/problems/binary-search-tree-iterator/) |
-| 4 | 450 | Delete Node in a BST | BST Manipulation | [LeetCode 450](https://leetcode.com/problems/delete-node-in-a-bst/) |
-| 4 | 1110 | Delete Nodes And Return Forest 🆕 | DFS + HashSet | [LeetCode 1110](https://leetcode.com/problems/delete-nodes-and-return-forest/) |
-| 5 | 114 | Flatten Binary Tree to Linked List | Reverse Preorder | [LeetCode 114](https://leetcode.com/problems/flatten-binary-tree-to-linked-list/) |
-| 5 | 222 | Count Complete Tree Nodes | Binary Search + Tree | [LeetCode 222](https://leetcode.com/problems/count-complete-tree-nodes/) |
-| 5 | 545 | Boundary of Binary Tree 🆕 | Multi-traversal | [LeetCode 545](https://leetcode.com/problems/boundary-of-binary-tree/) |
+| Day | # | Problem | Pattern | Level | Frequency | Link | Completed Status |
+|-----|---|---------|---------|-------|-----------|------|------------------|
+| 1 | 235 | Lowest Common Ancestor of a BST | BST Property | Medium | 🟠 High | [LeetCode 235](https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/) | ❌ |
+| 1 | 236 | Lowest Common Ancestor of a Binary Tree | DFS / Recursion | Medium | 🔴 Very High | [LeetCode 236](https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree/) | ❌ |
+| 2 | 1644 | LCA of Binary Tree II (nodes may not exist) | DFS | Medium | 🟡 Medium | [LeetCode 1644](https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree-ii/) | ❌ |
+| 2 | 108 | Convert Sorted Array to BST | Binary Search + Tree | Easy | 🟠 High | [LeetCode 108](https://leetcode.com/problems/convert-sorted-array-to-binary-search-tree/) | ❌ |
+| 2 | 1382 | Balance a Binary Search Tree 🆕 | Inorder + Build BST | Medium | 🟡 Medium | [LeetCode 1382](https://leetcode.com/problems/balance-a-binary-search-tree/) | ❌ |
+| 3 | 105 | Construct Binary Tree from Preorder & Inorder | Divide & Conquer | Medium | 🔴 Very High | [LeetCode 105](https://leetcode.com/problems/construct-binary-tree-from-preorder-and-inorder-traversal/) | ❌ |
+| 3 | 106 | Construct Binary Tree from Inorder & Postorder | Divide & Conquer | Medium | 🟡 Medium | [LeetCode 106](https://leetcode.com/problems/construct-binary-tree-from-inorder-and-postorder-traversal/) | ❌ |
+| 4 | 173 | Binary Search Tree Iterator | Inorder (Iterative) | Medium | 🟠 High | [LeetCode 173](https://leetcode.com/problems/binary-search-tree-iterator/) | ❌ |
+| 4 | 450 | Delete Node in a BST | BST Manipulation | Medium | 🟠 High | [LeetCode 450](https://leetcode.com/problems/delete-node-in-a-bst/) | ❌ |
+| 4 | 1110 | Delete Nodes And Return Forest 🆕 | DFS + HashSet | Medium | 🔴 Very High | [LeetCode 1110](https://leetcode.com/problems/delete-nodes-and-return-forest/) | ❌ |
+| 5 | 114 | Flatten Binary Tree to Linked List | Reverse Preorder | Medium | 🟠 High | [LeetCode 114](https://leetcode.com/problems/flatten-binary-tree-to-linked-list/) | ❌ |
+| 5 | 222 | Count Complete Tree Nodes | Binary Search + Tree | Easy | 🟠 High | [LeetCode 222](https://leetcode.com/problems/count-complete-tree-nodes/) | ❌ |
+| 5 | 545 | Boundary of Binary Tree 🆕 | Multi-traversal | Medium | 🔴 Very High | [LeetCode 545](https://leetcode.com/problems/boundary-of-binary-tree/) | ❌ |
 
 **Week 4 Checkpoint:** LCA of generic binary tree (#236) — the recursive 4-line solution is a must-memorize.
 
@@ -273,18 +273,18 @@
 
 **Goal:** Tackle FAANG-tier hards and revisit weak areas. Time-box each problem to 30–40 minutes before reading hints.
 
-| Day | # | Problem | Pattern | Link |
-|-----|---|---------|---------|------|
-| 1 | 124 | Binary Tree Maximum Path Sum | Post-order DFS / DP | [LeetCode 124](https://leetcode.com/problems/binary-tree-maximum-path-sum/) |
-| 2 | 297 | Serialize and Deserialize Binary Tree | DFS / BFS + String | [LeetCode 297](https://leetcode.com/problems/serialize-and-deserialize-binary-tree/) |
-| 2 | 652 | Find Duplicate Subtrees 🆕 | Serialization + HashMap | [LeetCode 652](https://leetcode.com/problems/find-duplicate-subtrees/) |
-| 3 | 449 | Serialize and Deserialize BST | BST Property + Preorder | [LeetCode 449](https://leetcode.com/problems/serialize-and-deserialize-bst/) |
-| 3 | 968 | Binary Tree Cameras | Greedy + Post-order DFS | [LeetCode 968](https://leetcode.com/problems/binary-tree-cameras/) |
-| 4 | 337 | House Robber III | Tree DP | [LeetCode 337](https://leetcode.com/problems/house-robber-iii/) |
-| 4 | 1373 | Maximum Sum BST in Binary Tree | Post-order DFS | [LeetCode 1373](https://leetcode.com/problems/maximum-sum-bst-in-binary-tree/) |
-| 4 | 979 | Distribute Coins in Binary Tree 🆕 | Post-order DFS / Greedy | [LeetCode 979](https://leetcode.com/problems/distribute-coins-in-binary-tree/) |
-| 5 | 2096 | Step-By-Step Directions Between Tree Nodes 🆕 | LCA + Path Building | [LeetCode 2096](https://leetcode.com/problems/step-by-step-directions-from-a-binary-tree-node-to-another/) |
-| 5 | — | **Mock round:** Re-solve #102, #236, #98, #105, #124 under timer (20 min each) | Mixed | — |
+| Day | # | Problem | Pattern | Level | Frequency | Link | Completed Status |
+|-----|---|---------|---------|-------|-----------|------|------------------|
+| 1 | 124 | Binary Tree Maximum Path Sum | Post-order DFS / DP | Hard | 🔴 Very High | [LeetCode 124](https://leetcode.com/problems/binary-tree-maximum-path-sum/) | ❌ |
+| 2 | 297 | Serialize and Deserialize Binary Tree | DFS / BFS + String | Hard | 🔴 Very High | [LeetCode 297](https://leetcode.com/problems/serialize-and-deserialize-binary-tree/) | ❌ |
+| 2 | 652 | Find Duplicate Subtrees 🆕 | Serialization + HashMap | Medium | 🟠 High | [LeetCode 652](https://leetcode.com/problems/find-duplicate-subtrees/) | ❌ |
+| 3 | 449 | Serialize and Deserialize BST | BST Property + Preorder | Medium | 🟡 Medium | [LeetCode 449](https://leetcode.com/problems/serialize-and-deserialize-bst/) | ❌ |
+| 3 | 968 | Binary Tree Cameras | Greedy + Post-order DFS | Hard | 🟡 Medium | [LeetCode 968](https://leetcode.com/problems/binary-tree-cameras/) | ❌ |
+| 4 | 337 | House Robber III | Tree DP | Medium | 🟡 Medium | [LeetCode 337](https://leetcode.com/problems/house-robber-iii/) | ❌ |
+| 4 | 1373 | Maximum Sum BST in Binary Tree | Post-order DFS | Hard | 🟡 Medium | [LeetCode 1373](https://leetcode.com/problems/maximum-sum-bst-in-binary-tree/) | ❌ |
+| 4 | 979 | Distribute Coins in Binary Tree 🆕 | Post-order DFS / Greedy | Medium | 🟠 High | [LeetCode 979](https://leetcode.com/problems/distribute-coins-in-binary-tree/) | ❌ |
+| 5 | 2096 | Step-By-Step Directions Between Tree Nodes 🆕 | LCA + Path Building | Medium | 🟠 High | [LeetCode 2096](https://leetcode.com/problems/step-by-step-directions-from-a-binary-tree-node-to-another/) | ❌ |
+| 5 | — | **Mock round:** Re-solve #102, #236, #98, #105, #124 under timer (20 min each) | Mixed | — | — | — | ❌ |
 
 **Week 5 Checkpoint:** You can articulate the recursion contract ("what does this function return for a subtree?") before writing code.
 

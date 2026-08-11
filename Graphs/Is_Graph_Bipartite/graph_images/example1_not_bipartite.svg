@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 280" width="400" height="280">
+  <!-- Normal edges (gray) -->
+  <line x1="100" y1="60" x2="100" y2="210" stroke="#555" stroke-width="2.5"/>
+  <line x1="300" y1="210" x2="100" y2="210" stroke="#555" stroke-width="2.5"/>
+
+  <!-- Odd cycle edges (red) — triangle 0-1-2 makes graph non-bipartite -->
+  <line x1="100" y1="60" x2="300" y2="60" stroke="#E53935" stroke-width="3"/>
+  <line x1="300" y1="60" x2="300" y2="210" stroke="#E53935" stroke-width="3"/>
+  <line x1="100" y1="60" x2="300" y2="210" stroke="#E53935" stroke-width="3"/>
+
+  <!-- Cycle label -->
+  <text x="245" y="120" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-style="italic" fill="#E53935">odd cycle</text>
+
+  <!-- Node 0 -->
+  <circle cx="100" cy="60" r="28" fill="#DCEAFB" stroke="#4A90D9" stroke-width="2.5"/>
+  <text x="100" y="60" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#333">0</text>
+
+  <!-- Node 1 -->
+  <circle cx="300" cy="60" r="28" fill="#DCEAFB" stroke="#4A90D9" stroke-width="2.5"/>
+  <text x="300" y="60" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#333">1</text>
+
+  <!-- Node 2 -->
+  <circle cx="300" cy="210" r="28" fill="#DCEAFB" stroke="#4A90D9" stroke-width="2.5"/>
+  <text x="300" y="210" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#333">2</text>
+
+  <!-- Node 3 -->
+  <circle cx="100" cy="210" r="28" fill="#DCEAFB" stroke="#4A90D9" stroke-width="2.5"/>
+  <text x="100" y="210" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#333">3</text>
+</svg>

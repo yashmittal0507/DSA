@@ -8,18 +8,18 @@ Solve these questions **in order** (phase by phase). Each phase builds on the pr
 
 > **What you learn:** How to represent a graph, traverse it using BFS and DFS, and apply traversal on 2D grids.
 
-| # | Problem | LeetCode | Difficulty | Frequency | Companies | Key Concept |
-|---|---------|----------|------------|-----------|-----------|-------------|
-| 1 | Number of Islands | [200](https://leetcode.com/problems/number-of-islands/) | Medium | 🔥🔥🔥🔥🔥 | Amazon, Google, Microsoft, Meta, Apple, Bloomberg | DFS/BFS on grid |
-| 2 | Flood Fill | [733](https://leetcode.com/problems/flood-fill/) | Easy | 🔥🔥🔥🔥 | Amazon, Google, Microsoft | DFS/BFS on grid |
-| 3 | Max Area of Island | [695](https://leetcode.com/problems/max-area-of-island/) | Medium | 🔥🔥🔥🔥 | Amazon, Google, Meta, DoorDash | DFS/BFS + counting |
-| 4 | Clone Graph | [133](https://leetcode.com/problems/clone-graph/) | Medium | 🔥🔥🔥🔥 | Meta, Google, Amazon, Microsoft | DFS/BFS + HashMap |
-| 5 | Number of Enclaves | [1020](https://leetcode.com/problems/number-of-enclaves/) | Medium | 🔥🔥🔥 | Amazon, Google | Boundary DFS/BFS |
-| 6 | Surrounded Regions | [130](https://leetcode.com/problems/surrounded-regions/) | Medium | 🔥🔥🔥🔥 | Google, Amazon, Microsoft | Boundary DFS/BFS |
-| 7 | Rotting Oranges | [994](https://leetcode.com/problems/rotting-oranges/) | Medium | 🔥🔥🔥🔥🔥 | Amazon, Google, Microsoft, Meta | Multi-source BFS |
-| 8 | 01 Matrix | [542](https://leetcode.com/problems/01-matrix/) | Medium | 🔥🔥🔥 | Amazon, Google, Microsoft | Multi-source BFS |
-| 9 | Pacific Atlantic Water Flow | [417](https://leetcode.com/problems/pacific-atlantic-water-flow/) | Medium | 🔥🔥🔥🔥 | Google, Amazon, Meta | Reverse DFS from boundaries |
-| 10 | Word Search | [79](https://leetcode.com/problems/word-search/) | Medium | 🔥🔥🔥🔥🔥 | Amazon, Google, Microsoft, Meta, Apple | DFS + Backtracking on grid |
+| # | Problem | LeetCode | Difficulty | Frequency | Companies | Key Concept | Completed Status |
+|---|---------|----------|------------|-----------|-----------|-------------|------------------|
+| 1 | Number of Islands | [200](https://leetcode.com/problems/number-of-islands/) | Medium | 🔥🔥🔥🔥🔥 | Amazon, Google, Microsoft, Meta, Apple, Bloomberg | DFS/BFS on grid | ✅ |
+| 2 | Flood Fill | [733](https://leetcode.com/problems/flood-fill/) | Easy | 🔥🔥🔥🔥 | Amazon, Google, Microsoft | DFS/BFS on grid | ✅ |
+| 3 | Max Area of Island | [695](https://leetcode.com/problems/max-area-of-island/) | Medium | 🔥🔥🔥🔥 | Amazon, Google, Meta, DoorDash | DFS/BFS + counting | ✅ |
+| 4 | Clone Graph | [133](https://leetcode.com/problems/clone-graph/) | Medium | 🔥🔥🔥🔥 | Meta, Google, Amazon, Microsoft | DFS/BFS + HashMap | ✅ |
+| 5 | Number of Enclaves | [1020](https://leetcode.com/problems/number-of-enclaves/) | Medium | 🔥🔥🔥 | Amazon, Google | Boundary DFS/BFS | ✅ |
+| 6 | Surrounded Regions | [130](https://leetcode.com/problems/surrounded-regions/) | Medium | 🔥🔥🔥🔥 | Google, Amazon, Microsoft | Boundary DFS/BFS | ✅ |
+| 7 | Rotting Oranges | [994](https://leetcode.com/problems/rotting-oranges/) | Medium | 🔥🔥🔥🔥🔥 | Amazon, Google, Microsoft, Meta | Multi-source BFS | ✅ |
+| 8 | 01 Matrix | [542](https://leetcode.com/problems/01-matrix/) | Medium | 🔥🔥🔥 | Amazon, Google, Microsoft | Multi-source BFS | ✅ |
+| 9 | Pacific Atlantic Water Flow | [417](https://leetcode.com/problems/pacific-atlantic-water-flow/) | Medium | 🔥🔥🔥🔥 | Google, Amazon, Meta | Reverse DFS from boundaries | ✅ |
+| 10 | Word Search | [79](https://leetcode.com/problems/word-search/) | Medium | 🔥🔥🔥🔥🔥 | Amazon, Google, Microsoft, Meta, Apple | DFS + Backtracking on grid | ✅ |
 
 ### After Phase 1 you should be comfortable with:
 - [x] Building adjacency list from edge list
@@ -35,16 +35,16 @@ Solve these questions **in order** (phase by phase). Each phase builds on the pr
 
 > **What you learn:** How to count separate groups in a graph, and how to detect cycles in both undirected and directed graphs.
 
-| # | Problem | LeetCode | Difficulty | Frequency | Companies | Key Concept |
-|---|---------|----------|------------|-----------|-----------|-------------|
-| 11 | Number of Provinces | [547](https://leetcode.com/problems/number-of-provinces/) | Medium | 🔥🔥🔥🔥 | Amazon, Google, Microsoft, Meta | Connected components (DFS/BFS) |
-| 12 | Number of Connected Components in Undirected Graph | [323](https://leetcode.com/problems/number-of-connected-components-in-an-undirected-graph/) | Medium | 🔥🔥🔥🔥 | Google, Meta, Amazon | Connected components |
-| 13 | Keys and Rooms | [841](https://leetcode.com/problems/keys-and-rooms/) | Medium | 🔥🔥🔥 | Google, Amazon | DFS / Reachability |
-| 14 | Course Schedule (Cycle Detection) | [207](https://leetcode.com/problems/course-schedule/) | Medium | 🔥🔥🔥🔥🔥 | Amazon, Google, Meta, Microsoft, Apple | Cycle detection in directed graph |
-| 15 | Redundant Connection | [684](https://leetcode.com/problems/redundant-connection/) | Medium | 🔥🔥🔥 | Google, Amazon, Microsoft | Cycle detection in undirected graph |
-| 16 | Graph Valid Tree | [261](https://leetcode.com/problems/graph-valid-tree/) | Medium | 🔥🔥🔥🔥 | Google, Meta, Amazon | No cycle + connected = tree |
-| 17 | Is Graph Bipartite? | [785](https://leetcode.com/problems/is-graph-bipartite/) | Medium | 🔥🔥🔥🔥 | Google, Meta, Amazon | 2-coloring / BFS |
-| 18 | Possible Bipartition | [886](https://leetcode.com/problems/possible-bipartition/) | Medium | 🔥🔥🔥 | Google, Amazon | 2-coloring / BFS |
+| # | Problem | LeetCode | Difficulty | Frequency | Companies | Key Concept | Completed Status |
+|---|---------|----------|------------|-----------|-----------|-------------|------------------|
+| 11 | Number of Provinces | [547](https://leetcode.com/problems/number-of-provinces/) | Medium | 🔥🔥🔥🔥 | Amazon, Google, Microsoft, Meta | Connected components (DFS/BFS) | ✅ |
+| 12 | Number of Connected Components in Undirected Graph | [323](https://leetcode.com/problems/number-of-connected-components-in-an-undirected-graph/) | Medium | 🔥🔥🔥🔥 | Google, Meta, Amazon | Connected components | ✅ |
+| 13 | Keys and Rooms | [841](https://leetcode.com/problems/keys-and-rooms/) | Medium | 🔥🔥🔥 | Google, Amazon | DFS / Reachability | ❌  |
+| 14 | Course Schedule (Cycle Detection) | [207](https://leetcode.com/problems/course-schedule/) | Medium | 🔥🔥🔥🔥🔥 | Amazon, Google, Meta, Microsoft, Apple | Cycle detection in directed graph | ❌ done in phase 4 |
+| 15 | Redundant Connection | [684](https://leetcode.com/problems/redundant-connection/) | Medium | 🔥🔥🔥 | Google, Amazon, Microsoft | Cycle detection in undirected graph | ✅ |
+| 16 | Graph Valid Tree | [261](https://leetcode.com/problems/graph-valid-tree/) | Medium | 🔥🔥🔥🔥 | Google, Meta, Amazon | No cycle + connected = tree | ✅ |
+| 17 | Is Graph Bipartite? | [785](https://leetcode.com/problems/is-graph-bipartite/) | Medium | 🔥🔥🔥🔥 | Google, Meta, Amazon | 2-coloring / BFS | ✅ |
+| 18 | Possible Bipartition | [886](https://leetcode.com/problems/possible-bipartition/) | Medium | 🔥🔥🔥 | Google, Amazon | 2-coloring / BFS | ❌ |
 
 ### After Phase 2 you should be comfortable with:
 - [x] Counting connected components
@@ -58,15 +58,16 @@ Solve these questions **in order** (phase by phase). Each phase builds on the pr
 
 > **What you learn:** A data structure for efficiently grouping nodes and checking if two nodes belong to the same group. Very powerful for connectivity problems.
 
-| # | Problem | LeetCode | Difficulty | Frequency | Companies | Key Concept |
-|---|---------|----------|------------|-----------|-----------|-------------|
-| 19 | Number of Provinces (redo with Union-Find) | [547](https://leetcode.com/problems/number-of-provinces/) | Medium | 🔥🔥🔥🔥 | Amazon, Google, Microsoft | Union-Find basics |
-| 20 | Redundant Connection (redo with Union-Find) | [684](https://leetcode.com/problems/redundant-connection/) | Medium | 🔥🔥🔥 | Google, Amazon | Union-Find cycle detection |
-| 21 | Accounts Merge | [721](https://leetcode.com/problems/accounts-merge/) | Medium | 🔥🔥🔥🔥🔥 | Meta, Google, Amazon, Microsoft | Union-Find + HashMap |
-| 22 | Longest Consecutive Sequence | [128](https://leetcode.com/problems/longest-consecutive-sequence/) | Medium | 🔥🔥🔥🔥 | Google, Amazon, Meta | Union-Find / HashSet |
-| 23 | Number of Operations to Make Network Connected | [1319](https://leetcode.com/problems/number-of-operations-to-make-network-connected/) | Medium | 🔥🔥🔥 | Google, Microsoft | Union-Find + edge counting |
-| 24 | Most Stones Removed with Same Row or Column | [947](https://leetcode.com/problems/most-stones-removed-with-same-row-or-column/) | Medium | 🔥🔥🔥 | Google, Amazon | Union-Find |
-| 25 | Smallest String With Swaps | [1202](https://leetcode.com/problems/smallest-string-with-swaps/) | Medium | 🔥🔥🔥 | Amazon, Google | Union-Find + sorting within components |
+| # | Problem | LeetCode | Difficulty | Frequency | Companies | Key Concept | Completed Status |
+|---|---------|----------|------------|-----------|-----------|-------------|------------------|
+| 19 | Number of Provinces (redo with Union-Find) | [547](https://leetcode.com/problems/number-of-provinces/) | Medium | 🔥🔥🔥🔥 | Amazon, Google, Microsoft | Union-Find basics | |
+| 20 | Redundant Connection (redo with Union-Find) | [684](https://leetcode.com/problems/redundant-connection/) | Medium | 🔥🔥🔥 | Google, Amazon | Union-Find cycle detection | |
+| 21 | Accounts Merge | [721](https://leetcode.com/problems/accounts-merge/) | Medium | 🔥🔥🔥🔥🔥 | Meta, Google, Amazon, Microsoft | Union-Find + HashMap | |
+| 22 | Longest Consecutive Sequence | [128](https://leetcode.com/problems/longest-consecutive-sequence/) | Medium | 🔥🔥🔥🔥 | Google, Amazon, Meta | Union-Find / HashSet | |
+| 23 | Number of Operations to Make Network Connected | [1319](https://leetcode.com/problems/number-of-operations-to-make-network-connected/) | Medium | 🔥🔥🔥 | Google, Microsoft | Union-Find + edge counting | |
+| 24 | Most Stones Removed with Same Row or Column | [947](https://leetcode.com/problems/most-stones-removed-with-same-row-or-column/) | Medium | 🔥🔥🔥 | Google, Amazon | Union-Find | |
+| 25 | Smallest String With Swaps | [1202](https://leetcode.com/problems/smallest-string-with-swaps/) | Medium | 🔥🔥🔥 | Amazon, Google | Union-Find + sorting within components | |
+| 26 | Number of Islands II | [305](https://leetcode.com/problems/number-of-islands-ii/) | Hard | 🔥🔥🔥🔥 | Google, Amazon, Meta | Union-Find + dynamic connectivity | |
 
 ### After Phase 3 you should be comfortable with:
 - [x] Implementing Union-Find with path compression and union by rank
@@ -79,15 +80,15 @@ Solve these questions **in order** (phase by phase). Each phase builds on the pr
 
 > **What you learn:** How to find an ordering of nodes in a directed graph where every edge goes from an earlier node to a later node. Used in dependency resolution problems.
 
-| # | Problem | LeetCode | Difficulty | Frequency | Companies | Key Concept |
-|---|---------|----------|------------|-----------|-----------|-------------|
-| 26 | Course Schedule | [207](https://leetcode.com/problems/course-schedule/) | Medium | 🔥🔥🔥🔥🔥 | Amazon, Google, Meta, Microsoft | Topological Sort (Kahn's BFS) |
-| 27 | Course Schedule II | [210](https://leetcode.com/problems/course-schedule-ii/) | Medium | 🔥🔥🔥🔥🔥 | Amazon, Google, Meta, Microsoft | Topological Sort (return ordering) |
-| 28 | Find All Possible Recipes from Given Supplies | [2115](https://leetcode.com/problems/find-all-possible-recipes-from-given-supplies/) | Medium | 🔥🔥🔥 | Google, Amazon | Topological Sort |
-| 29 | Alien Dictionary | [269](https://leetcode.com/problems/alien-dictionary/) | Hard | 🔥🔥🔥🔥🔥 | Google, Meta, Amazon, Apple, Airbnb | Topological Sort from comparisons |
-| 30 | Longest Increasing Path in a Matrix | [329](https://leetcode.com/problems/longest-increasing-path-in-a-matrix/) | Hard | 🔥🔥🔥🔥 | Google, Meta, Amazon | DFS + Memoization / Topological Sort |
-| 31 | Parallel Courses | [1136](https://leetcode.com/problems/parallel-courses/) | Medium | 🔥🔥🔥 | Google, Amazon | Topological Sort + level counting |
-| 32 | Sort Items by Groups Respecting Dependencies | [1203](https://leetcode.com/problems/sort-items-by-groups-respecting-dependencies/) | Hard | 🔥🔥 | Google | Double Topological Sort |
+| # | Problem | LeetCode | Difficulty | Frequency | Companies | Key Concept | Completed Status |
+|---|---------|----------|------------|-----------|-----------|-------------|------------------|
+| 26 | Course Schedule | [207](https://leetcode.com/problems/course-schedule/) | Medium | 🔥🔥🔥🔥🔥 | Amazon, Google, Meta, Microsoft | Topological Sort (Kahn's BFS) | |
+| 27 | Course Schedule II | [210](https://leetcode.com/problems/course-schedule-ii/) | Medium | 🔥🔥🔥🔥🔥 | Amazon, Google, Meta, Microsoft | Topological Sort (return ordering) | |
+| 28 | Find All Possible Recipes from Given Supplies | [2115](https://leetcode.com/problems/find-all-possible-recipes-from-given-supplies/) | Medium | 🔥🔥🔥 | Google, Amazon | Topological Sort | |
+| 29 | Alien Dictionary | [269](https://leetcode.com/problems/alien-dictionary/) | Hard | 🔥🔥🔥🔥🔥 | Google, Meta, Amazon, Apple, Airbnb | Topological Sort from comparisons | |
+| 30 | Longest Increasing Path in a Matrix | [329](https://leetcode.com/problems/longest-increasing-path-in-a-matrix/) | Hard | 🔥🔥🔥🔥 | Google, Meta, Amazon | DFS + Memoization / Topological Sort | |
+| 31 | Parallel Courses | [1136](https://leetcode.com/problems/parallel-courses/) | Medium | 🔥🔥🔥 | Google, Amazon | Topological Sort + level counting | |
+| 32 | Sort Items by Groups Respecting Dependencies | [1203](https://leetcode.com/problems/sort-items-by-groups-respecting-dependencies/) | Hard | 🔥🔥 | Google | Double Topological Sort | |
 
 ### After Phase 4 you should be comfortable with:
 - [x] Kahn's algorithm (BFS-based topological sort using in-degree)
@@ -101,17 +102,17 @@ Solve these questions **in order** (phase by phase). Each phase builds on the pr
 
 > **What you learn:** BFS for unweighted graphs, Dijkstra for non-negative weighted graphs, Bellman-Ford for graphs with negative weights, Floyd-Warshall for all-pairs shortest path.
 
-| # | Problem | LeetCode | Difficulty | Frequency | Companies | Key Concept |
-|---|---------|----------|------------|-----------|-----------|-------------|
-| 33 | Shortest Path in Binary Matrix | [1091](https://leetcode.com/problems/shortest-path-in-binary-matrix/) | Medium | 🔥🔥🔥🔥 | Meta, Google, Amazon | BFS shortest path (unweighted) |
-| 34 | Word Ladder | [127](https://leetcode.com/problems/word-ladder/) | Hard | 🔥🔥🔥🔥🔥 | Amazon, Google, Meta, Microsoft, Apple | BFS shortest path |
-| 35 | Network Delay Time | [743](https://leetcode.com/problems/network-delay-time/) | Medium | 🔥🔥🔥🔥 | Google, Amazon, Microsoft | Dijkstra's algorithm |
-| 36 | Path with Minimum Effort | [1631](https://leetcode.com/problems/path-with-minimum-effort/) | Medium | 🔥🔥🔥 | Google, Amazon | Dijkstra on grid |
-| 37 | Swim in Rising Water | [778](https://leetcode.com/problems/swim-in-rising-water/) | Hard | 🔥🔥🔥 | Google, Amazon | Dijkstra / Binary Search + BFS |
-| 38 | Cheapest Flights Within K Stops | [787](https://leetcode.com/problems/cheapest-flights-within-k-stops/) | Medium | 🔥🔥🔥🔥🔥 | Google, Amazon, Meta, Microsoft | Bellman-Ford / Modified Dijkstra |
-| 39 | Path with Maximum Probability | [1514](https://leetcode.com/problems/path-with-maximum-probability/) | Medium | 🔥🔥🔥 | Google, Amazon | Modified Dijkstra (max instead of min) |
-| 40 | Find the City With the Smallest Number of Neighbors at a Threshold Distance | [1334](https://leetcode.com/problems/find-the-city-with-the-smallest-number-of-neighbors-at-a-threshold-distance/) | Medium | 🔥🔥🔥 | Google, Amazon | Floyd-Warshall / Dijkstra |
-| 41 | Shortest Path to Get All Keys | [864](https://leetcode.com/problems/shortest-path-to-get-all-keys/) | Hard | 🔥🔥🔥 | Google, Amazon | BFS + Bitmask state |
+| # | Problem | LeetCode | Difficulty | Frequency | Companies | Key Concept | Completed Status |
+|---|---------|----------|------------|-----------|-----------|-------------|------------------|
+| 33 | Shortest Path in Binary Matrix | [1091](https://leetcode.com/problems/shortest-path-in-binary-matrix/) | Medium | 🔥🔥🔥🔥 | Meta, Google, Amazon | BFS shortest path (unweighted) | |
+| 34 | Word Ladder | [127](https://leetcode.com/problems/word-ladder/) | Hard | 🔥🔥🔥🔥🔥 | Amazon, Google, Meta, Microsoft, Apple | BFS shortest path | |
+| 35 | Network Delay Time | [743](https://leetcode.com/problems/network-delay-time/) | Medium | 🔥🔥🔥🔥 | Google, Amazon, Microsoft | Dijkstra's algorithm | |
+| 36 | Path with Minimum Effort | [1631](https://leetcode.com/problems/path-with-minimum-effort/) | Medium | 🔥🔥🔥 | Google, Amazon | Dijkstra on grid | |
+| 37 | Swim in Rising Water | [778](https://leetcode.com/problems/swim-in-rising-water/) | Hard | 🔥🔥🔥 | Google, Amazon | Dijkstra / Binary Search + BFS | |
+| 38 | Cheapest Flights Within K Stops | [787](https://leetcode.com/problems/cheapest-flights-within-k-stops/) | Medium | 🔥🔥🔥🔥🔥 | Google, Amazon, Meta, Microsoft | Bellman-Ford / Modified Dijkstra | |
+| 39 | Path with Maximum Probability | [1514](https://leetcode.com/problems/path-with-maximum-probability/) | Medium | 🔥🔥🔥 | Google, Amazon | Modified Dijkstra (max instead of min) | |
+| 40 | Find the City With the Smallest Number of Neighbors at a Threshold Distance | [1334](https://leetcode.com/problems/find-the-city-with-the-smallest-number-of-neighbors-at-a-threshold-distance/) | Medium | 🔥🔥🔥 | Google, Amazon | Floyd-Warshall / Dijkstra | |
+| 41 | Shortest Path to Get All Keys | [864](https://leetcode.com/problems/shortest-path-to-get-all-keys/) | Hard | 🔥🔥🔥 | Google, Amazon | BFS + Bitmask state | |
 
 ### After Phase 5 you should be comfortable with:
 - [x] BFS for shortest path in unweighted graphs
@@ -126,11 +127,11 @@ Solve these questions **in order** (phase by phase). Each phase builds on the pr
 
 > **What you learn:** How to connect all vertices in a weighted graph with the minimum total edge cost.
 
-| # | Problem | LeetCode | Difficulty | Frequency | Companies | Key Concept |
-|---|---------|----------|------------|-----------|-----------|-------------|
-| 42 | Min Cost to Connect All Points | [1584](https://leetcode.com/problems/min-cost-to-connect-all-points/) | Medium | 🔥🔥🔥🔥 | Amazon, Google, Microsoft | Prim's / Kruskal's |
-| 43 | Connecting Cities With Minimum Cost | [1135](https://leetcode.com/problems/connecting-cities-with-minimum-cost/) | Medium | 🔥🔥🔥 | Amazon, Google | Kruskal's + Union-Find |
-| 44 | Optimize Water Distribution in a Village | [1168](https://leetcode.com/problems/optimize-water-distribution-in-a-village/) | Hard | 🔥🔥🔥 | Google, Meta | MST with virtual node |
+| # | Problem | LeetCode | Difficulty | Frequency | Companies | Key Concept | Completed Status |
+|---|---------|----------|------------|-----------|-----------|-------------|------------------|
+| 42 | Min Cost to Connect All Points | [1584](https://leetcode.com/problems/min-cost-to-connect-all-points/) | Medium | 🔥🔥🔥🔥 | Amazon, Google, Microsoft | Prim's / Kruskal's | |
+| 43 | Connecting Cities With Minimum Cost | [1135](https://leetcode.com/problems/connecting-cities-with-minimum-cost/) | Medium | 🔥🔥🔥 | Amazon, Google | Kruskal's + Union-Find | |
+| 44 | Optimize Water Distribution in a Village | [1168](https://leetcode.com/problems/optimize-water-distribution-in-a-village/) | Hard | 🔥🔥🔥 | Google, Meta | MST with virtual node | |
 
 ### After Phase 6 you should be comfortable with:
 - [x] Prim's algorithm (grow MST from a node using min-heap)
@@ -145,44 +146,44 @@ Solve these questions **in order** (phase by phase). Each phase builds on the pr
 
 ### 7a. Backtracking on Graphs
 
-| # | Problem | LeetCode | Difficulty | Frequency | Companies | Key Concept |
-|---|---------|----------|------------|-----------|-----------|-------------|
-| 45 | Word Search II | [212](https://leetcode.com/problems/word-search-ii/) | Hard | 🔥🔥🔥🔥 | Amazon, Google, Meta, Microsoft | DFS + Trie on grid |
-| 46 | Reconstruct Itinerary | [332](https://leetcode.com/problems/reconstruct-itinerary/) | Hard | 🔥🔥🔥🔥 | Google, Amazon, Meta | Euler path (Hierholzer's) |
-| 47 | All Paths From Source to Target | [797](https://leetcode.com/problems/all-paths-from-source-to-target/) | Medium | 🔥🔥🔥 | Google, Amazon | DFS + Backtracking |
+| # | Problem | LeetCode | Difficulty | Frequency | Companies | Key Concept | Completed Status |
+|---|---------|----------|------------|-----------|-----------|-------------|------------------|
+| 45 | Word Search II | [212](https://leetcode.com/problems/word-search-ii/) | Hard | 🔥🔥🔥🔥 | Amazon, Google, Meta, Microsoft | DFS + Trie on grid | |
+| 46 | Reconstruct Itinerary | [332](https://leetcode.com/problems/reconstruct-itinerary/) | Hard | 🔥🔥🔥🔥 | Google, Amazon, Meta | Euler path (Hierholzer's) | |
+| 47 | All Paths From Source to Target | [797](https://leetcode.com/problems/all-paths-from-source-to-target/) | Medium | 🔥🔥🔥 | Google, Amazon | DFS + Backtracking | |
 
 ### 7b. State-based BFS (BFS with extra dimensions)
 
-| # | Problem | LeetCode | Difficulty | Frequency | Companies | Key Concept |
-|---|---------|----------|------------|-----------|-----------|-------------|
-| 48 | Shortest Path to Get All Keys | [864](https://leetcode.com/problems/shortest-path-to-get-all-keys/) | Hard | 🔥🔥🔥 | Google, Amazon | BFS + Bitmask |
-| 49 | Open the Lock | [752](https://leetcode.com/problems/open-the-lock/) | Medium | 🔥🔥🔥🔥 | Google, Amazon, Meta | BFS on state graph |
-| 50 | Minimum Moves to Move a Box to Their Target Location | [1263](https://leetcode.com/problems/minimum-moves-to-move-a-box-to-their-target-location/) | Hard | 🔥🔥 | Google | BFS with complex state |
-| 51 | Sliding Puzzle | [773](https://leetcode.com/problems/sliding-puzzle/) | Hard | 🔥🔥🔥 | Google, Amazon | BFS on state |
+| # | Problem | LeetCode | Difficulty | Frequency | Companies | Key Concept | Completed Status |
+|---|---------|----------|------------|-----------|-----------|-------------|------------------|
+| 48 | Shortest Path to Get All Keys | [864](https://leetcode.com/problems/shortest-path-to-get-all-keys/) | Hard | 🔥🔥🔥 | Google, Amazon | BFS + Bitmask | |
+| 49 | Open the Lock | [752](https://leetcode.com/problems/open-the-lock/) | Medium | 🔥🔥🔥🔥 | Google, Amazon, Meta | BFS on state graph | |
+| 50 | Minimum Moves to Move a Box to Their Target Location | [1263](https://leetcode.com/problems/minimum-moves-to-move-a-box-to-their-target-location/) | Hard | 🔥🔥 | Google | BFS with complex state | |
+| 51 | Sliding Puzzle | [773](https://leetcode.com/problems/sliding-puzzle/) | Hard | 🔥🔥🔥 | Google, Amazon | BFS on state | |
 
 ### 7c. Graph Coloring & Bipartite
 
-| # | Problem | LeetCode | Difficulty | Frequency | Companies | Key Concept |
-|---|---------|----------|------------|-----------|-----------|-------------|
-| 52 | Is Graph Bipartite? | [785](https://leetcode.com/problems/is-graph-bipartite/) | Medium | 🔥🔥🔥🔥 | Google, Meta, Amazon | 2-coloring BFS/DFS |
-| 53 | Flower Planting With No Adjacent | [1042](https://leetcode.com/problems/flower-planting-with-no-adjacent/) | Medium | 🔥🔥 | Google | Graph coloring |
+| # | Problem | LeetCode | Difficulty | Frequency | Companies | Key Concept | Completed Status |
+|---|---------|----------|------------|-----------|-----------|-------------|------------------|
+| 52 | Is Graph Bipartite? | [785](https://leetcode.com/problems/is-graph-bipartite/) | Medium | 🔥🔥🔥🔥 | Google, Meta, Amazon | 2-coloring BFS/DFS | |
+| 53 | Flower Planting With No Adjacent | [1042](https://leetcode.com/problems/flower-planting-with-no-adjacent/) | Medium | 🔥🔥 | Google | Graph coloring | |
 
 ### 7d. Strongly Connected Components & Critical Connections
 
-| # | Problem | LeetCode | Difficulty | Frequency | Companies | Key Concept |
-|---|---------|----------|------------|-----------|-----------|-------------|
-| 54 | Critical Connections in a Network | [1192](https://leetcode.com/problems/critical-connections-in-a-network/) | Hard | 🔥🔥🔥🔥 | Amazon, Google | Tarjan's algorithm (bridges) |
-| 55 | Minimum Number of Days to Disconnect Island | [1568](https://leetcode.com/problems/minimum-number-of-days-to-disconnect-island/) | Hard | 🔥🔥 | Google | Articulation points |
+| # | Problem | LeetCode | Difficulty | Frequency | Companies | Key Concept | Completed Status |
+|---|---------|----------|------------|-----------|-----------|-------------|------------------|
+| 54 | Critical Connections in a Network | [1192](https://leetcode.com/problems/critical-connections-in-a-network/) | Hard | 🔥🔥🔥🔥 | Amazon, Google | Tarjan's algorithm (bridges) | |
+| 55 | Minimum Number of Days to Disconnect Island | [1568](https://leetcode.com/problems/minimum-number-of-days-to-disconnect-island/) | Hard | 🔥🔥 | Google | Articulation points | |
 
 ### 7e. Multi-source & Special Traversal
 
-| # | Problem | LeetCode | Difficulty | Frequency | Companies | Key Concept |
-|---|---------|----------|------------|-----------|-----------|-------------|
-| 56 | Walls and Gates | [286](https://leetcode.com/problems/walls-and-gates/) | Medium | 🔥🔥🔥🔥 | Google, Meta, Amazon | Multi-source BFS |
-| 57 | Shortest Bridge | [934](https://leetcode.com/problems/shortest-bridge/) | Medium | 🔥🔥🔥 | Google, Amazon, Microsoft | DFS to find island + BFS to expand |
-| 58 | Making A Large Island | [827](https://leetcode.com/problems/making-a-large-island/) | Hard | 🔥🔥🔥 | Google, Amazon, Meta | DFS + component labeling |
-| 59 | Bus Routes | [815](https://leetcode.com/problems/bus-routes/) | Hard | 🔥🔥🔥 | Google, Amazon | BFS on route-level graph |
-| 60 | Evaluate Division | [399](https://leetcode.com/problems/evaluate-division/) | Medium | 🔥🔥🔥🔥 | Google, Meta, Amazon, Microsoft | Weighted graph DFS/BFS / Union-Find |
+| # | Problem | LeetCode | Difficulty | Frequency | Companies | Key Concept | Completed Status |
+|---|---------|----------|------------|-----------|-----------|-------------|------------------|
+| 56 | Walls and Gates | [286](https://leetcode.com/problems/walls-and-gates/) | Medium | 🔥🔥🔥🔥 | Google, Meta, Amazon | Multi-source BFS | |
+| 57 | Shortest Bridge | [934](https://leetcode.com/problems/shortest-bridge/) | Medium | 🔥🔥🔥 | Google, Amazon, Microsoft | DFS to find island + BFS to expand | |
+| 58 | Making A Large Island | [827](https://leetcode.com/problems/making-a-large-island/) | Hard | 🔥🔥🔥 | Google, Amazon, Meta | DFS + component labeling | |
+| 59 | Bus Routes | [815](https://leetcode.com/problems/bus-routes/) | Hard | 🔥🔥🔥 | Google, Amazon | BFS on route-level graph | |
+| 60 | Evaluate Division | [399](https://leetcode.com/problems/evaluate-division/) | Medium | 🔥🔥🔥🔥 | Google, Meta, Amazon, Microsoft | Weighted graph DFS/BFS / Union-Find | |
 
 ---
 

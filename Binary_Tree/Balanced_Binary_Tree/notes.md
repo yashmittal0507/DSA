@@ -160,6 +160,41 @@ function isBalanced(node):
     return isBalanced(node.left) AND isBalanced(node.right)
 ```
 
+**Why can't we just return `true` after the height check? Why do we need `isBalanced(root.left) AND isBalanced(root.right)`?**
+
+Because checking the height difference at the **current node** only tells you that **this one node** is balanced. It does NOT guarantee that the nodes **inside** its subtrees are also balanced.
+
+Consider this tricky tree:
+
+```
+         1
+        / \
+       2   3
+      /     \
+     4       5
+    /         \
+   6           7
+```
+
+At the root node `1`:
+- Left subtree height = 3 (path: 1→2→4→6)
+- Right subtree height = 3 (path: 1→3→5→7)
+- Difference = `|3 - 3| = 0` ≤ 1 ✅ — **root looks perfectly balanced!**
+
+But look at node `2`:
+- Left height = 2 (path: 2→4→6)
+- Right height = -1 (null — no right child!)
+- Difference = `|2 - (-1)| = 3` ❌ — **node 2 is UNBALANCED!**
+
+If we just returned `true` after checking the root, we'd give a **wrong answer**. The root's heights happen to match, but the subtrees are internally broken.
+
+> [!IMPORTANT]
+> **The rule says "EVERY node must be balanced"**, not just the root. So after checking the current node, we must also ask:
+> - Is the left subtree balanced all the way down? → `isBalanced(root.left)`
+> - Is the right subtree balanced all the way down? → `isBalanced(root.right)`
+>
+> Only if **all three** checks pass (current node + left subtree + right subtree), we return `true`.
+
 ### Code — Brute Force (JavaScript)
 
 ```javascript
@@ -721,6 +756,77 @@ checkHeight(deep-unbalanced-node) returns -1
 
 The `-1` **short-circuits** the entire traversal. Once we find ONE unbalanced node, we skip all remaining work!
 
+**Dry Run — Early Exit Example:**
+
+```
+            1
+           / \
+          2   3
+         /     \
+        4       5
+       /
+      6
+     /
+    7
+```
+
+Node `4` is unbalanced: left height = 2 (4→6→7), right height = -1 (null), difference = 3.
+The right subtree rooted at `3` has 2 nodes. Let's see how many we **skip**.
+
+---
+
+#### 🟢 CALL 1: `checkHeight(1)` → go left
+
+#### 🟢 CALL 2: `checkHeight(2)` → go left
+
+#### 🟢 CALL 3: `checkHeight(4)` → go left
+
+#### 🟢 CALL 4: `checkHeight(6)` → go left
+
+#### 🟢 CALL 5: `checkHeight(7)` — leaf
+- left = `checkHeight(null)` → 0, right = `checkHeight(null)` → 0
+- `|0-0| = 0` ✅, return `1 + max(0,0)` = **1**
+
+#### ⬅️ Back in CALL 4: `checkHeight(6)`
+- `leftHeight = 1` (from node 7), not -1 ✅
+- right = `checkHeight(null)` → 0
+- `|1-0| = 1 ≤ 1` ✅, return `1 + max(1,0)` = **2**
+
+#### ⬅️ Back in CALL 3: `checkHeight(4)`
+- `leftHeight = 2` (from node 6), not -1 ✅
+- right = `checkHeight(null)` → 0
+- **`|2-0| = 2 > 1` ❌ → return -1** 🔴
+
+#### ⬅️ Back in CALL 2: `checkHeight(2)`
+- `leftHeight = -1` 🔴 → **immediately return -1!**
+- ⚠️ **We NEVER check `checkHeight(2.right)` — skipped!**
+
+#### ⬅️ Back in CALL 1: `checkHeight(1)`
+- `leftHeight = -1` 🔴 → **immediately return -1!**
+- ⚠️ **We NEVER check `checkHeight(3)` — the entire right subtree (nodes 3, 5) is SKIPPED!**
+
+#### Final: `checkHeight(1)` returned -1 → `isBalanced` returns **false** ❌
+
+**What got skipped:**
+
+```
+            1
+           / \
+          2   3       ← SKIPPED (never visited)
+         /     \
+        4       5     ← SKIPPED (never visited)
+       / 🔴
+      6
+     /
+    7
+```
+
+| Nodes visited | Nodes skipped |
+|---|---|
+| 1, 2, 4, 6, 7 (5 nodes) | 3, 5 (2 nodes) |
+
+The poison `-1` at node `4` bubbled up through `2` → `1`, and we **never touched the right subtree**. In a large tree with thousands of nodes on the right, this saves massive work!
+
 ---
 
 ## Complexity Comparison — All Approaches
@@ -753,3 +859,39 @@ The `-1` **short-circuits** the entire traversal. Once we find ONE unbalanced no
 | **Optimized** | Single bottom-up DFS: compute height AND check balance simultaneously → O(n) |
 | **The `-1` trick** | Return -1 as a "poison" signal when imbalance found — it bubbles up instantly |
 | **Key insight** | Instead of two separate tasks (check balance + compute height), merge them into one recursive function |
+
+---
+
+## Why Not BFS for This Problem?
+
+In the Minimum Depth problem, BFS was the optimized approach. So why doesn't BFS work well here?
+
+**The difference comes down to the direction information flows:**
+
+| | Minimum Depth | Balanced Binary Tree |
+|---|---|---|
+| **What we need** | Find the **first leaf** (nearest to root) | Check **height of subtrees** at every node |
+| **Direction of info** | Top-down — answer found as we go **down** | Bottom-up — heights only known **after** visiting all descendants |
+| **BFS advantage** | Stop at first leaf — early exit ✅ | No early exit — must visit children before knowing parent's height ❌ |
+
+**The core issue:**
+
+To check if node `X` is balanced, you need the **heights** of its left and right subtrees. But heights are only known **after** fully traversing everything below `X`.
+
+```
+BFS visits:   3 → 9 → 20 → 15 → 7     (top-down, level by level)
+Heights flow: 15,7 → 20 → then 9 → 3   (bottom-up, leaves answer first)
+```
+
+BFS goes in the **wrong direction** — it visits the root first, but the root's height is the last thing we can compute.
+
+**Could you force BFS?** Technically yes, but it's ugly and has no advantage:
+1. Do a full BFS to collect all nodes
+2. Process them in **reverse level-order** (bottom-up), computing heights in a hash map
+3. Check balance at each node using stored heights
+
+This is more code, uses extra space for the hash map, and still visits every node — **no benefit over DFS**.
+
+**Rule of thumb:**
+- Need info **top-down** (first leaf, shortest path)? → **BFS shines**
+- Need info **bottom-up** (heights, subtree properties)? → **DFS/recursion is natural**
